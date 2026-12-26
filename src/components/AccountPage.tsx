@@ -85,11 +85,11 @@ export function AccountPage() {
                 aria-hidden="true"
               />
               <span>
-                <strong>Account service not connected.</strong> Sign-in is never
-                simulated locally. Phase 4 will integrate a managed auth
-                provider (recommended: <strong>Supabase Auth</strong> or{' '}
-                <strong>Clerk</strong>) with real sessions, cloud favorites,
-                generation history, and account deletion.
+                <strong>Supabase Free auth not connected yet.</strong> Sign-in is
+                never simulated locally. Public browsing remains open to
+                everyone — once you create a free Supabase project (no credit
+                card), Phase 4 will enable real accounts, cloud-synced
+                favorites, and account deletion with strict free-tier limits.
               </span>
             </div>
 

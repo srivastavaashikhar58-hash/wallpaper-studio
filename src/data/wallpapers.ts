@@ -20,20 +20,21 @@ interface ManifestEntry {
 
 const MANIFEST = manifestData as Record<string, ManifestEntry>;
 
-/**
- * Active V2 discovery categories. The full taxonomy (`3D Art`, `Landscapes`,
- * `Cyberpunk`, `Dark`, `Gradient`, `Texture`, `Anime`, `Live Wallpapers`)
- * is supported by `WallpaperCategory` so new artworks appear automatically
- * once added to the catalog without editing UI components.
- */
-export const CATEGORIES: FilterCategory[] = [
-  'All',
+const CATEGORY_ORDER: Wallpaper['category'][] = [
   'Nature',
   'Space',
   'Architecture',
   'Abstract',
   'Minimal',
   'Digital Art',
+  '3D Art',
+  'Landscapes',
+  'Cyberpunk',
+  'Dark',
+  'Gradient',
+  'Texture',
+  'Anime',
+  'Live Wallpapers',
 ];
 
 type ArtworkMetadata = Omit<
@@ -485,6 +486,141 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
       'phone-9-16': 'Wide curved arc loses symmetry in a 9:16 crop — portrait variant pending.',
     },
   },
+  // Phase 2 — 7 original procedural 4K artworks covering the expanded V2 categories
+  {
+    id: '3d-obsidian-torus',
+    title: 'Obsidian Torus',
+    creator: 'Wallpaper Studio Lab',
+    category: '3D Art',
+    tags: ['3d', 'torus', 'raymarch', 'monochrome', 'studio', 'minimal', '4k'],
+    description:
+      'A ray-marched matte obsidian torus suspended against pure black studio darkness with dual softbox rim reflections. Rendered natively across all six device formats up to 4K.',
+    alt: 'Sculptural matte black 3D torus floating in darkness with crisp silver studio rim lighting',
+    aspectRatio: '1:1',
+    aspectValue: 1,
+    dominantColor: '#080808',
+    palette: ['#000000', '#18181a', '#525256', '#d8d8dc'],
+    orientation: 'square',
+    featured: true,
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'landscape-midnight-peaks',
+    title: 'Midnight Peaks',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Landscapes',
+    tags: ['mountains', 'moon', 'lake', 'night', 'fog', 'reflection', '4k'],
+    description:
+      'Layered moonlit alpine ridges fade into cool atmospheric mist mirrored across a still glacial lake. Rendered natively across all six device formats up to 4K.',
+    alt: 'Moonlit layered mountain peaks disappearing into fog reflected over a calm dark lake',
+    aspectRatio: '16:9',
+    aspectValue: 1440 / 810,
+    dominantColor: '#0a0e16',
+    palette: ['#080c14', '#182232', '#3c4c63', '#c8d2de'],
+    orientation: 'landscape',
+    featured: true,
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'cyber-rain-grid',
+    title: 'Sector Zero',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Cyberpunk',
+    tags: ['cyberpunk', 'skyline', 'rain', 'grid', 'cyan', 'night', '4k'],
+    description:
+      'A restrained rain-slicked perspective grid leads toward a dark brutalist skyline lit by cool cyan horizon haze. Rendered natively across all six device formats up to 4K.',
+    alt: 'Minimal futuristic dark city skyline with a wet reflective cyan perspective grid at night',
+    aspectRatio: '16:9',
+    aspectValue: 1440 / 810,
+    dominantColor: '#080f18',
+    palette: ['#060a12', '#102636', '#1e6e84', '#7ce6f5'],
+    orientation: 'landscape',
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'dark-carbon-folds',
+    title: 'Carbon Pleats',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Dark',
+    tags: ['oled', 'dark', 'black', 'folds', 'geometric', 'minimal', '4k'],
+    description:
+      'Ultra-minimal architectural pleats carved into near-true-black shadow with whisper-thin silver edge sheen for OLED displays. Rendered natively across all six device formats up to 4K.',
+    alt: 'Diagonal matte black architectural pleats catching delicate silver edge light in darkness',
+    aspectRatio: '3:4',
+    aspectValue: 960 / 1280,
+    dominantColor: '#060606',
+    palette: ['#000000', '#0d0d0f', '#262629', '#707075'],
+    orientation: 'portrait',
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'gradient-ash-eclipse',
+    title: 'Ash Veil',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Gradient',
+    tags: ['gradient', 'slate', 'smooth', 'minimal', 'calm', 'monochrome', '4k'],
+    description:
+      'Silky fine-dithered radial light dissolves smoothly from muted cool ash into deep obsidian black with zero banding. Rendered natively across all six device formats up to 4K.',
+    alt: 'Smooth minimal dark slate and ash radial monochrome gradient fading into deep black',
+    aspectRatio: '16:9',
+    aspectValue: 1440 / 810,
+    dominantColor: '#0d0f12',
+    palette: ['#040507', '#1a1e24', '#38404a', '#6d7785'],
+    orientation: 'landscape',
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'texture-brushed-titanium',
+    title: 'Brushed Titanium',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Texture',
+    tags: ['texture', 'metal', 'titanium', 'brushed', 'industrial', 'dark', '4k'],
+    description:
+      'Anodized dark titanium micro-grain study swept by a quiet diagonal band of diffused gallery light. Rendered natively across all six device formats up to 4K.',
+    alt: 'Macro dark brushed titanium metallic grain texture illuminated by a soft diagonal light band',
+    aspectRatio: '1:1',
+    aspectValue: 1,
+    dominantColor: '#161719',
+    palette: ['#0c0d0f', '#24262a', '#52565e', '#9ca1ab'],
+    orientation: 'square',
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
+  {
+    id: 'anime-moonlit-wires',
+    title: 'Quiet Crossing',
+    creator: 'Wallpaper Studio Lab',
+    category: 'Anime',
+    tags: ['anime', 'twilight', 'moon', 'clouds', 'sky', 'stars', '4k'],
+    description:
+      'An original anime-inspired twilight sky study pairing a luminous crescent moon, painterly clouds, and silhouetted power lines. Rendered natively across all six device formats up to 4K.',
+    alt: 'Original anime-inspired twilight sky with a crescent moon, glowing clouds, and silhouetted power lines',
+    aspectRatio: '3:4',
+    aspectValue: 960 / 1280,
+    dominantColor: '#0f1424',
+    palette: ['#0b1021', '#222d4a', '#5a6382', '#d7dceb'],
+    orientation: 'portrait',
+    featured: true,
+    dateAdded: '2026-12-26',
+    sourceType: 'procedural',
+  },
 ];
 
 export const WALLPAPERS: Wallpaper[] = ARTWORK_METADATA.map(hydrateArtwork);
+
+export const CATEGORIES: FilterCategory[] = [
+  'All',
+  ...CATEGORY_ORDER.filter((cat) => WALLPAPERS.some((w) => w.category === cat)),
+  ...Array.from(
+    new Set(
+      WALLPAPERS.map((w) => w.category).filter(
+        (cat) => !CATEGORY_ORDER.includes(cat)
+      )
+    )
+  ),
+];

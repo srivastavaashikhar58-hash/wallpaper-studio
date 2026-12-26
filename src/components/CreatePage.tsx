@@ -133,11 +133,11 @@ export function CreatePage() {
                 aria-hidden="true"
               />
               <span>
-                <strong>Generation service not connected.</strong> In Phase 5,
-                this form connects to a server-side image-generation API (such
-                as Gemini Imagen, Flux via Replicate/fal.ai, or OpenAI Images)
-                using your account key. No sample image is faked as a new
-                generation.
+                <strong>Custom AI generation is paused under the $0 budget policy.</strong>{' '}
+                No paid generation APIs are connected, no requests are sent, and
+                no sample image is presented as a new result. This tool will
+                only activate if a verified free provider with a hard usage cap
+                is explicitly approved and configured.
               </span>
             </div>
 

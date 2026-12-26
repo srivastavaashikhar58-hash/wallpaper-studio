@@ -1,4 +1,124 @@
 {
+  "3d-obsidian-torus": {
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
+    "thumbnailPath": "/wallpapers/thumbs/3d-obsidian-torus.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 412915,
+          "fileSizeLabel": "403 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 297300,
+          "fileSizeLabel": "290 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 446053,
+          "fileSizeLabel": "436 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 451624,
+          "fileSizeLabel": "441 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 840286,
+          "fileSizeLabel": "821 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 373226,
+          "fileSizeLabel": "364 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 192784,
+          "fileSizeLabel": "188 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 479942,
+          "fileSizeLabel": "469 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/3d-obsidian-torus/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 291822,
+          "fileSizeLabel": "285 KB"
+        }
+      ]
+    }
+  },
   "abstract-liquid-glass": {
     "sourceWidth": 1024,
     "sourceHeight": 1024,
@@ -100,6 +220,126 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 253806,
           "fileSizeLabel": "248 KB"
+        }
+      ]
+    }
+  },
+  "anime-moonlit-wires": {
+    "sourceWidth": 960,
+    "sourceHeight": 1280,
+    "thumbnailPath": "/wallpapers/thumbs/anime-moonlit-wires.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 259109,
+          "fileSizeLabel": "253 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 196073,
+          "fileSizeLabel": "191 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 293007,
+          "fileSizeLabel": "286 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 322074,
+          "fileSizeLabel": "315 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 587041,
+          "fileSizeLabel": "573 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 350734,
+          "fileSizeLabel": "343 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 202608,
+          "fileSizeLabel": "198 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 397083,
+          "fileSizeLabel": "388 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/anime-moonlit-wires/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 292063,
+          "fileSizeLabel": "285 KB"
         }
       ]
     }
@@ -316,6 +556,246 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 331754,
           "fileSizeLabel": "324 KB"
+        }
+      ]
+    }
+  },
+  "cyber-rain-grid": {
+    "sourceWidth": 1440,
+    "sourceHeight": 810,
+    "thumbnailPath": "/wallpapers/thumbs/cyber-rain-grid.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 387414,
+          "fileSizeLabel": "378 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 279991,
+          "fileSizeLabel": "273 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 422600,
+          "fileSizeLabel": "413 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 438019,
+          "fileSizeLabel": "428 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 883150,
+          "fileSizeLabel": "862 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 387397,
+          "fileSizeLabel": "378 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 204096,
+          "fileSizeLabel": "199 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 549607,
+          "fileSizeLabel": "537 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/cyber-rain-grid/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 320295,
+          "fileSizeLabel": "313 KB"
+        }
+      ]
+    }
+  },
+  "dark-carbon-folds": {
+    "sourceWidth": 960,
+    "sourceHeight": 1280,
+    "thumbnailPath": "/wallpapers/thumbs/dark-carbon-folds.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 422671,
+          "fileSizeLabel": "413 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 300529,
+          "fileSizeLabel": "293 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 450719,
+          "fileSizeLabel": "440 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 463254,
+          "fileSizeLabel": "452 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 923095,
+          "fileSizeLabel": "901 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 416237,
+          "fileSizeLabel": "406 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 227838,
+          "fileSizeLabel": "222 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 575555,
+          "fileSizeLabel": "562 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/dark-carbon-folds/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 351175,
+          "fileSizeLabel": "343 KB"
         }
       ]
     }
@@ -676,6 +1156,246 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 617052,
           "fileSizeLabel": "603 KB"
+        }
+      ]
+    }
+  },
+  "gradient-ash-eclipse": {
+    "sourceWidth": 1440,
+    "sourceHeight": 810,
+    "thumbnailPath": "/wallpapers/thumbs/gradient-ash-eclipse.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 172027,
+          "fileSizeLabel": "168 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 123984,
+          "fileSizeLabel": "121 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 190838,
+          "fileSizeLabel": "186 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 216074,
+          "fileSizeLabel": "211 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 369513,
+          "fileSizeLabel": "361 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 236738,
+          "fileSizeLabel": "231 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 122275,
+          "fileSizeLabel": "119 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 261367,
+          "fileSizeLabel": "255 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/gradient-ash-eclipse/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 203669,
+          "fileSizeLabel": "199 KB"
+        }
+      ]
+    }
+  },
+  "landscape-midnight-peaks": {
+    "sourceWidth": 1440,
+    "sourceHeight": 810,
+    "thumbnailPath": "/wallpapers/thumbs/landscape-midnight-peaks.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 316422,
+          "fileSizeLabel": "309 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 224634,
+          "fileSizeLabel": "219 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 329326,
+          "fileSizeLabel": "322 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 342624,
+          "fileSizeLabel": "335 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 650857,
+          "fileSizeLabel": "636 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 338218,
+          "fileSizeLabel": "330 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 182516,
+          "fileSizeLabel": "178 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 424865,
+          "fileSizeLabel": "415 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/landscape-midnight-peaks/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 284843,
+          "fileSizeLabel": "278 KB"
         }
       ]
     }
@@ -1213,6 +1933,126 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 373860,
           "fileSizeLabel": "365 KB"
+        }
+      ]
+    }
+  },
+  "texture-brushed-titanium": {
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
+    "thumbnailPath": "/wallpapers/thumbs/texture-brushed-titanium.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-1170x2532",
+          "formatKey": "phone-9-195",
+          "label": "Super Retina OLED",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/phone-9-195-1170x2532.jpg",
+          "width": 1170,
+          "height": 2532,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 377865,
+          "fileSizeLabel": "369 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-1080x1920",
+          "formatKey": "phone-9-16",
+          "label": "Full HD Mobile",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/phone-9-16-1080x1920.jpg",
+          "width": 1080,
+          "height": 1920,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 279151,
+          "fileSizeLabel": "273 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-1536x2048",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Retina Portrait",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/tablet-portrait-3-4-1536x2048.jpg",
+          "width": 1536,
+          "height": 2048,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 409154,
+          "fileSizeLabel": "400 KB"
+        }
+      ],
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-2048x1536",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Retina Landscape",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/tablet-landscape-4-3-2048x1536.jpg",
+          "width": 2048,
+          "height": 1536,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 421989,
+          "fileSizeLabel": "412 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-3840x2160",
+          "formatKey": "desktop-16-9",
+          "label": "4K UHD",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/desktop-16-9-3840x2160.jpg",
+          "width": 3840,
+          "height": 2160,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 831025,
+          "fileSizeLabel": "812 KB"
+        },
+        {
+          "id": "desktop-16-9-2560x1440",
+          "formatKey": "desktop-16-9",
+          "label": "2K QHD",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/desktop-16-9-2560x1440.jpg",
+          "width": 2560,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 451912,
+          "fileSizeLabel": "441 KB"
+        },
+        {
+          "id": "desktop-16-9-1920x1080",
+          "formatKey": "desktop-16-9",
+          "label": "Full HD",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/desktop-16-9-1920x1080.jpg",
+          "width": 1920,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 280342,
+          "fileSizeLabel": "274 KB"
+        }
+      ],
+      "ultrawide-21-9": [
+        {
+          "id": "ultrawide-21-9-3440x1440",
+          "formatKey": "ultrawide-21-9",
+          "label": "UWQHD",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/ultrawide-21-9-3440x1440.jpg",
+          "width": 3440,
+          "height": 1440,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 544345,
+          "fileSizeLabel": "532 KB"
+        },
+        {
+          "id": "ultrawide-21-9-2560x1080",
+          "formatKey": "ultrawide-21-9",
+          "label": "WFHD",
+          "filePath": "/wallpapers/variants/texture-brushed-titanium/ultrawide-21-9-2560x1080.jpg",
+          "width": 2560,
+          "height": 1080,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 376341,
+          "fileSizeLabel": "368 KB"
         }
       ]
     }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SearchX } from 'lucide-react';
 import { WALLPAPERS, CATEGORIES } from './data/wallpapers';
 import type {
@@ -87,14 +87,26 @@ export function App() {
     return WALLPAPERS;
   }, [route]);
 
+  const activeCategories = useMemo<FilterCategory[]>(() => {
+    return CATEGORIES.filter(
+      (cat) => cat === 'All' || sourcePool.some((item) => item.category === cat)
+    );
+  }, [sourcePool]);
+
+  useEffect(() => {
+    if (!activeCategories.includes(selectedCategory)) {
+      setSelectedCategory('All');
+    }
+  }, [activeCategories, selectedCategory]);
+
   const categoryCounts = useMemo(() => {
     const counts = { All: sourcePool.length } as Record<FilterCategory, number>;
-    CATEGORIES.forEach((cat) => {
+    activeCategories.forEach((cat) => {
       if (cat === 'All') return;
       counts[cat] = sourcePool.filter((item) => item.category === cat).length;
     });
     return counts;
-  }, [sourcePool]);
+  }, [sourcePool, activeCategories]);
 
   const filteredWallpapers = useMemo(
     () =>
@@ -232,7 +244,7 @@ export function App() {
         onSearchChange={setSearchQuery}
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
-        categories={CATEGORIES}
+        categories={activeCategories}
         categoryCounts={categoryCounts}
         deviceFilter={deviceFilter}
         onDeviceChange={setDeviceFilter}
