@@ -35,7 +35,7 @@ jobs:
         run: npm run typecheck
 
       - name: Build for GitHub Pages
-        run: npm run build -- --base=/wallpaper-studio/
+        run: npm run build -- --mode pages --base=/wallpaper-studio/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
