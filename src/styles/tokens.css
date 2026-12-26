@@ -1,0 +1,63 @@
+/* Design tokens for Wallpaper Studio — Obsidian Editorial Dark Theme */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #08090b;
+  --bg-elevated: #101216;
+  --bg-surface: #15181e;
+  --bg-surface-hover: #1c2028;
+  --bg-glass: rgba(8, 9, 11, 0.78);
+  --bg-glass-strong: rgba(12, 14, 18, 0.9);
+  --bg-modal-backdrop: rgba(4, 5, 7, 0.88);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Text colors */
+  --text-primary: #f4f2ee;
+  --text-secondary: #a1a6b2;
+  --text-muted: #6f7582;
+  --text-inverse: #0a0b0e;
+
+  /* Accents */
+  --accent-primary: #f4f2ee;
+  --accent-primary-hover: #ffffff;
+  --accent-favorite: #ff5c77;
+  --accent-favorite-soft: rgba(255, 92, 119, 0.16);
+  --accent-focus: #e6dfd3;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --header-height: 68px;
+  --page-max-width: 2560px;
+  --gutter-mobile: 12px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 36px;
+  --gutter-ultrawide: 56px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 96px -20px rgba(0, 0, 0, 0.92);
+  --shadow-toast: 0 18px 48px -12px rgba(0, 0, 0, 0.85);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+}

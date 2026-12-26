@@ -1,0 +1,408 @@
+import {
+  DEVICE_FORMATS,
+  type DeviceFormatKey,
+  type FilterCategory,
+  type Wallpaper,
+  type WallpaperVariant,
+} from '../types/wallpaper';
+import manifestData from './generatedManifest.json';
+
+interface ManifestEntry {
+  sourceWidth: number;
+  sourceHeight: number;
+  thumbnailPath: string;
+  thumbnailWidth: number;
+  thumbnailHeight: number;
+  formats: Partial<Record<DeviceFormatKey, WallpaperVariant[]>>;
+}
+
+const MANIFEST = manifestData as Record<string, ManifestEntry>;
+
+export const CATEGORIES: FilterCategory[] = [
+  'All',
+  'Nature',
+  'Space',
+  'Architecture',
+  'Abstract',
+  'Minimal',
+  'Digital Art',
+];
+
+type ArtworkMetadata = Omit<
+  Wallpaper,
+  | 'thumbnailPath'
+  | 'thumbnailWidth'
+  | 'thumbnailHeight'
+  | 'sourceWidth'
+  | 'sourceHeight'
+  | 'previewFallbackPath'
+  | 'variantsByFormat'
+  | 'availableFormats'
+  | 'missingFormatReason'
+> & {
+  missingFormatReason?: Partial<Record<DeviceFormatKey, string>>;
+};
+
+function defaultMissingReason(
+  orientation: Wallpaper['orientation'],
+  formatKey: DeviceFormatKey
+): string {
+  if (
+    orientation === 'portrait' &&
+    (formatKey === 'tablet-landscape-4-3' ||
+      formatKey === 'desktop-16-9' ||
+      formatKey === 'ultrawide-21-9')
+  ) {
+    return 'Portrait master — requires native landscape artwork to preserve composition.';
+  }
+  if (
+    orientation === 'landscape' &&
+    (formatKey === 'phone-9-195' ||
+      formatKey === 'phone-9-16' ||
+      formatKey === 'tablet-portrait-3-4')
+  ) {
+    return 'Landscape master — requires native portrait artwork to preserve composition.';
+  }
+  if (orientation === 'landscape' && formatKey === 'ultrawide-21-9') {
+    return 'Source resolution is too narrow for an ultrawide crop — native 21:9 asset pending.';
+  }
+  if (
+    orientation === 'square' &&
+    (formatKey === 'desktop-16-9' ||
+      formatKey === 'ultrawide-21-9' ||
+      formatKey === 'phone-9-195')
+  ) {
+    return 'Square master — extreme crop would lose key framing and resolution.';
+  }
+  return 'No native or sufficiently high-resolution variant available yet.';
+}
+
+function hydrateArtwork(meta: ArtworkMetadata): Wallpaper {
+  const entry = MANIFEST[meta.id];
+  if (!entry) {
+    throw new Error(`Missing verified manifest entry for artwork "${meta.id}"`);
+  }
+
+  const availableFormats = DEVICE_FORMATS.map((f) => f.key).filter(
+    (key) => (entry.formats[key]?.length ?? 0) > 0
+  );
+
+  const missingFormatReason: Partial<Record<DeviceFormatKey, string>> = {};
+  for (const fmt of DEVICE_FORMATS) {
+    if (!availableFormats.includes(fmt.key)) {
+      missingFormatReason[fmt.key] =
+        meta.missingFormatReason?.[fmt.key] ??
+        defaultMissingReason(meta.orientation, fmt.key);
+    }
+  }
+
+  const firstFormat = availableFormats[0];
+  const fallbackPath =
+    (firstFormat && entry.formats[firstFormat]?.[0]?.filePath) ||
+    entry.thumbnailPath;
+
+  return {
+    ...meta,
+    thumbnailPath: entry.thumbnailPath,
+    thumbnailWidth: entry.thumbnailWidth,
+    thumbnailHeight: entry.thumbnailHeight,
+    sourceWidth: entry.sourceWidth,
+    sourceHeight: entry.sourceHeight,
+    previewFallbackPath: fallbackPath,
+    variantsByFormat: entry.formats,
+    availableFormats,
+    missingFormatReason,
+  };
+}
+
+/**
+ * Editorial catalog metadata hydrated with verified on-disk device variants
+ * from `generatedManifest.json`. Easy to replace with a CMS/backend API later.
+ */
+const ARTWORK_METADATA: ArtworkMetadata[] = [
+  {
+    id: 'arch-brutalist-skylight',
+    title: 'Concrete Solstice',
+    creator: 'Studio Kōen',
+    category: 'Architecture',
+    tags: ['brutalist', 'concrete', 'light', 'atrium', 'minimal', 'warm'],
+    description:
+      'A single diagonal shaft of late-afternoon sun slices across raw curved concrete walls inside a quiet brutalist atrium.',
+    alt: 'Curved raw brutalist concrete atrium illuminated by a diagonal shaft of warm golden sunlight',
+    aspectRatio: '2:3',
+    aspectValue: 832 / 1248,
+    dominantColor: '#1a1917',
+    palette: ['#181716', '#4a4741', '#8e7c62', '#d7be92'],
+    orientation: 'portrait',
+    featured: true,
+  },
+  {
+    id: 'space-eclipse-horizon',
+    title: 'Orbital Corona',
+    creator: 'Meridian Lab',
+    category: 'Space',
+    tags: ['eclipse', 'solar', 'orbit', 'dark', 'oled', 'corona'],
+    description:
+      'A total solar eclipse emerging above a curved obsidian horizon, revealing a delicate silver-white corona against velvet darkness.',
+    alt: 'Minimalist total solar eclipse rising behind a dark curved planet horizon in pitch-black space',
+    aspectRatio: '16:9',
+    aspectValue: 1344 / 756,
+    dominantColor: '#070709',
+    palette: ['#050507', '#262320', '#7e766b', '#e8e2d5'],
+    orientation: 'landscape',
+    featured: true,
+  },
+  {
+    id: 'nature-misty-fjord',
+    title: 'Still Fjord',
+    creator: 'Nordic Archive',
+    category: 'Nature',
+    tags: ['fjord', 'norway', 'mist', 'water', 'blue hour', 'cliffs'],
+    description:
+      'Mirror-calm slate water reflects sheer basalt cliffs draped in low drifting silver mist during a hushed Nordic blue hour.',
+    alt: 'Moody Norwegian fjord at blue hour with sheer dark cliffs, low mist, and calm water reflections',
+    aspectRatio: '3:4',
+    aspectValue: 864 / 1152,
+    dominantColor: '#151c24',
+    palette: ['#0f161d', '#2b3947', '#556778', '#98a6b5'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'abstract-liquid-glass',
+    title: 'Refracted Ribbon',
+    creator: 'Atelier Form',
+    category: 'Abstract',
+    tags: ['glass', 'frosted', 'macro', 'caustics', '3d', 'sculpture'],
+    description:
+      'Frosted architectural glass loops bend cool silver and smoked ivory caustics across a matte dark studio floor.',
+    alt: 'Curved frosted glass ribbons casting soft optical caustics on a deep dark studio backdrop',
+    aspectRatio: '1:1',
+    aspectValue: 1,
+    dominantColor: '#141517',
+    palette: ['#0b0c0e', '#404347', '#8f9397', '#d8d5ce'],
+    orientation: 'square',
+    missingFormatReason: {
+      'phone-9-16': 'Horizontal glass loop clips tightly in a 9:16 frame — portrait variant pending.',
+    },
+  },
+  {
+    id: 'digital-amber-monolith',
+    title: 'Signal Monolith',
+    creator: 'Vektor Mono',
+    category: 'Digital Art',
+    tags: ['monolith', 'sci-fi', 'amber', 'mist', 'render', 'dark', '4k'],
+    description:
+      'A towering matte obsidian monolith bisects a misty volcanic basin with a solitary warm amber slit mirrored in damp basalt. Rendered natively for every device ratio up to 4K.',
+    alt: 'Tall dark obsidian monolith with a glowing vertical amber slit standing in a misty dark valley',
+    aspectRatio: '2:3',
+    aspectValue: 900 / 1350,
+    dominantColor: '#15100d',
+    palette: ['#0a0909', '#30231b', '#8d5630', '#f4be7b'],
+    orientation: 'portrait',
+    featured: true,
+  },
+  {
+    id: 'nature-obsidian-dunes',
+    title: 'Amber Ridge',
+    creator: 'Solstice Aerial',
+    category: 'Nature',
+    tags: ['desert', 'dunes', 'twilight', 'shadows', 'minimal', 'warm'],
+    description:
+      'Twilight catches only the sharpest crests of sweeping desert dunes while indigo shadows pool softly across the slopes.',
+    alt: 'Minimalist aerial photograph of desert sand dunes at twilight with warm amber ridge lines',
+    aspectRatio: '16:9',
+    aspectValue: 1344 / 756,
+    dominantColor: '#161b25',
+    palette: ['#131822', '#2b3140', '#7c655c', '#d5a382'],
+    orientation: 'landscape',
+    featured: true,
+  },
+  {
+    id: 'abstract-silk-waves',
+    title: 'Nocturne Drape',
+    creator: 'Atelier Form',
+    category: 'Abstract',
+    tags: ['silk', 'fabric', 'obsidian', 'champagne', 'luxury', 'texture'],
+    description:
+      'Sculptural folds of matte charcoal silk intertwine with brushed champagne fabric under soft directional rim light.',
+    alt: 'Flowing waves of matte obsidian charcoal silk and warm brushed champagne fabric',
+    aspectRatio: '3:4',
+    aspectValue: 864 / 1152,
+    dominantColor: '#141312',
+    palette: ['#0b0b0c', '#292a2c', '#7f6d5a', '#c9b296'],
+    orientation: 'portrait',
+    missingFormatReason: {
+      'phone-9-195': 'Wide diagonal silk waves would clip awkwardly at 9:19.5 — tall variant pending.',
+    },
+  },
+  {
+    id: 'minimal-horizon-fog',
+    title: 'First Light Sea',
+    creator: 'Quiet Frame',
+    category: 'Minimal',
+    tags: ['ultrawide', 'ocean', 'fog', 'horizon', 'calm', 'minimal', '4k'],
+    description:
+      'An expansive study of stillness where slate ocean waters dissolve effortlessly into silver dawn haze. Rendered natively across all six device ratios up to 4K.',
+    alt: 'Minimalist ultrawide seascape dissolving into pale silver-slate morning mist',
+    aspectRatio: '21:9',
+    aspectValue: 1680 / 720,
+    dominantColor: '#1d242e',
+    palette: ['#121821', '#2f3a47', '#636e7a', '#b6bdc5'],
+    orientation: 'ultrawide',
+  },
+  {
+    id: 'space-crimson-nebula',
+    title: 'Dust of Orion',
+    creator: 'Deep Field Co.',
+    category: 'Space',
+    tags: ['nebula', 'stars', 'cosmos', 'astrophotography', 'violet', 'dark'],
+    description:
+      'Restrained filaments of smoked rose, copper dust, and slate violet drift quietly across a pinprick obsidian starfield.',
+    alt: 'Deep space nebula with restrained dark copper, smoked rose, and indigo gas clouds',
+    aspectRatio: '3:4',
+    aspectValue: 864 / 1152,
+    dominantColor: '#110d12',
+    palette: ['#070609', '#231b25', '#58414b', '#a87d76'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'digital-synth-topography',
+    title: 'Contour Study 04',
+    creator: 'Vektor Mono',
+    category: 'Digital Art',
+    tags: ['topography', 'contours', 'generative', 'map', 'dark', 'lines', '4k'],
+    description:
+      'Precision ivory and silver elevation contours trace organic ridges over a hushed midnight slate terrain field. Rendered natively across all device sizes up to 4K.',
+    alt: 'Dark topographic canyon landscape rendered with crisp fine ivory and silver contour lines',
+    aspectRatio: '16:9',
+    aspectValue: 1440 / 810,
+    dominantColor: '#0c1018',
+    palette: ['#080b12', '#17202e', '#4c5767', '#d8d5cd'],
+    orientation: 'landscape',
+  },
+  {
+    id: 'minimal-paper-arches',
+    title: 'Layered Arches',
+    creator: 'Quiet Frame',
+    category: 'Minimal',
+    tags: ['paper', 'arches', 'monochrome', 'geometric', 'shadow', 'texture', '4k'],
+    description:
+      'Concentric cutouts of tactile matte charcoal cotton paper step back in soft graduated warmth and gallery silence. Rendered natively for every device ratio up to 4K.',
+    alt: 'Minimalist layered charcoal and warm ash paper arches casting soft directional shadows',
+    aspectRatio: '3:4',
+    aspectValue: 960 / 1280,
+    dominantColor: '#222120',
+    palette: ['#1a1b1d', '#3e3f41', '#696660', '#9f998e'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'space-lunar-crater',
+    title: 'Terminator Line',
+    creator: 'Deep Field Co.',
+    category: 'Space',
+    tags: ['moon', 'lunar', 'crater', 'monochrome', 'black and white', 'space'],
+    description:
+      'Raking sunlight carves terraced craters and central peaks along the lunar terminator in stark silver-gelatin contrast.',
+    alt: 'High-contrast monochrome close-up of lunar impact craters along the shadow terminator',
+    aspectRatio: '1:1',
+    aspectValue: 1,
+    dominantColor: '#19191a',
+    palette: ['#050506', '#333335', '#777779', '#c8c8c6'],
+    orientation: 'square',
+  },
+  {
+    id: 'nature-emerald-canopy',
+    title: 'Boreal Drift',
+    creator: 'Nordic Archive',
+    category: 'Nature',
+    tags: ['forest', 'pine', 'aerial', 'emerald', 'fog', 'trees'],
+    description:
+      'A straight-down aerial frame of ancient evergreens softened by cool drifting mist and deep overcast shadow.',
+    alt: 'Overhead aerial view of a dense misty emerald evergreen pine forest canopy',
+    aspectRatio: '2:3',
+    aspectValue: 832 / 1248,
+    dominantColor: '#18211b',
+    palette: ['#121814', '#263428', '#465845', '#7d8a7a'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'arch-horizon-colonnade',
+    title: 'Dusk Pavilion',
+    creator: 'Studio Kōen',
+    category: 'Architecture',
+    tags: ['pavilion', 'reflection', 'dusk', 'modernist', 'pool', 'warm', '4k'],
+    description:
+      'A cantilevered dark concrete gallery glows softly through an open aperture mirrored across a calm twilight pool. Rendered natively across all six device ratios up to 4K.',
+    alt: 'Minimalist cantilevered concrete pavilion with warm glowing window reflected in a dark dusk pool',
+    aspectRatio: '16:9',
+    aspectValue: 1440 / 810,
+    dominantColor: '#141214',
+    palette: ['#090b12', '#262426', '#866958', '#d2a27d'],
+    orientation: 'landscape',
+  },
+  {
+    id: 'digital-lunar-halo',
+    title: 'Equinox Disc',
+    creator: 'Meridian Lab',
+    category: 'Digital Art',
+    tags: ['eclipse', 'halo', 'minimal', 'ring', 'atmosphere', 'abstract', '4k'],
+    description:
+      'A matte obsidian sphere floats suspended in balanced warm bronze and cool ice atmospheric scattering. Rendered natively across all device sizes up to 4K.',
+    alt: 'Dark matte obsidian sphere encircled by soft warm bronze and cool silver-blue corona glow',
+    aspectRatio: '4:5',
+    aspectValue: 960 / 1200,
+    dominantColor: '#18181c',
+    palette: ['#0a0a0d', '#3e4754', '#9aa6b4', '#c9b497'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'abstract-mineral-strata',
+    title: 'Basalt & Gold',
+    creator: 'Solstice Aerial',
+    category: 'Abstract',
+    tags: ['stone', 'mineral', 'slate', 'gold', 'macro', 'texture'],
+    description:
+      'Natural dark slate strata traced with fine oxidized gold mineral seams in crisp museum-lit macro relief.',
+    alt: 'Overhead macro texture of layered dark basalt stone with whisper-thin gold mineral veins',
+    aspectRatio: '16:9',
+    aspectValue: 1344 / 756,
+    dominantColor: '#1b1d1e',
+    palette: ['#101213', '#2d3031', '#696863', '#a99364'],
+    orientation: 'landscape',
+  },
+  {
+    id: 'arch-glass-monolith',
+    title: 'Skyward Canyon',
+    creator: 'Studio Kōen',
+    category: 'Architecture',
+    tags: ['skyscraper', 'glass', 'symmetry', 'urban', 'grid', 'minimal'],
+    description:
+      'Symmetrical dark glass facades rise cleanly toward a quiet sliver of silver twilight sky in crisp architectural rhythm.',
+    alt: 'Looking straight up between two symmetrical dark glass skyscrapers framing a sliver of pale sky',
+    aspectRatio: '3:4',
+    aspectValue: 864 / 1152,
+    dominantColor: '#171b21',
+    palette: ['#0a0d12', '#262d36', '#56616f', '#b2bac4'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'minimal-frosted-arc',
+    title: 'Frosted Arc',
+    creator: 'Quiet Frame',
+    category: 'Minimal',
+    tags: ['glass', 'arc', 'minimal', 'silver', 'clean', 'studio'],
+    description:
+      'A serene close-up study of curved frosted glass catching gentle edge light against quiet matte obsidian.',
+    alt: 'Minimalist macro composition of curved frosted translucent glass arcs on a deep black backdrop',
+    aspectRatio: '1:1',
+    aspectValue: 1,
+    dominantColor: '#141517',
+    palette: ['#0c0d0e', '#363b3e', '#868b8d', '#d2d0ca'],
+    orientation: 'square',
+    missingFormatReason: {
+      'phone-9-16': 'Wide curved arc loses symmetry in a 9:16 crop — portrait variant pending.',
+    },
+  },
+];
+
+export const WALLPAPERS: Wallpaper[] = ARTWORK_METADATA.map(hydrateArtwork);
