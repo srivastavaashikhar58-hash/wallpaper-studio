@@ -17,20 +17,15 @@ export function Toast({ toast }: ToastProps) {
     <div className="toast-container" aria-live="polite" aria-atomic="true">
       <div
         key={toast.id}
-        className={`toast ${toast.tone === 'error' ? 'is-error' : ''}`}
+        className="toast"
         role={toast.tone === 'error' ? 'alert' : 'status'}
       >
         {toast.tone === 'favorite' ? (
-          <Heart
-            size={15}
-            fill="var(--accent-favorite)"
-            color="var(--accent-favorite)"
-            aria-hidden="true"
-          />
+          <Heart size={14} fill="currentColor" aria-hidden="true" />
         ) : toast.tone === 'error' ? (
-          <AlertCircle size={15} strokeWidth={2} color="#ff8095" aria-hidden="true" />
+          <AlertCircle size={14} strokeWidth={2} aria-hidden="true" />
         ) : (
-          <Check size={15} strokeWidth={2.2} aria-hidden="true" />
+          <Check size={14} strokeWidth={2.2} aria-hidden="true" />
         )}
         <span>{toast.text}</span>
       </div>

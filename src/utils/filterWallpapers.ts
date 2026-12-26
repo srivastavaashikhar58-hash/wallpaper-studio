@@ -1,19 +1,65 @@
 import {
   DEVICE_FORMAT_MAP,
+  type DeviceFormatKey,
   type FilterCategory,
+  type ResolutionFilter,
+  type SortOption,
   type Wallpaper,
 } from '../types/wallpaper';
 
-export function filterWallpapers(
+export interface FilterOptions {
+  category: FilterCategory;
+  searchQuery: string;
+  deviceFilter: 'all' | DeviceFormatKey;
+  resolutionFilter: ResolutionFilter;
+  sortBy: SortOption;
+}
+
+function matchesResolution(
+  wallpaper: Wallpaper,
+  resolutionFilter: ResolutionFilter,
+  deviceFilter: 'all' | DeviceFormatKey
+): boolean {
+  if (resolutionFilter === 'all') return true;
+
+  const targetFormats =
+    deviceFilter === 'all' ? wallpaper.availableFormats : [deviceFilter];
+  const variants = targetFormats.flatMap(
+    (key) => wallpaper.variantsByFormat[key] ?? []
+  );
+
+  if (variants.length === 0) return false;
+
+  if (resolutionFilter === '4k') {
+    return variants.some((v) => Math.max(v.width, v.height) >= 3440);
+  }
+  if (resolutionFilter === '2k') {
+    return variants.some((v) => Math.max(v.width, v.height) >= 2048);
+  }
+  if (resolutionFilter === 'hd') {
+    return variants.some((v) => Math.max(v.width, v.height) >= 1080);
+  }
+  return true;
+}
+
+export function filterAndSortWallpapers(
   wallpapers: Wallpaper[],
-  category: FilterCategory,
-  searchQuery: string
+  options: FilterOptions
 ): Wallpaper[] {
+  const { category, searchQuery, deviceFilter, resolutionFilter, sortBy } =
+    options;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  return wallpapers.filter((item) => {
-    const matchesCategory = category === 'All' || item.category === category;
-    if (!matchesCategory) return false;
+  const filtered = wallpapers.filter((item) => {
+    if (category !== 'All' && item.category !== category) return false;
+
+    if (deviceFilter !== 'all' && !item.availableFormats.includes(deviceFilter)) {
+      return false;
+    }
+
+    if (!matchesResolution(item, resolutionFilter, deviceFilter)) {
+      return false;
+    }
 
     if (!normalizedQuery) return true;
 
@@ -39,6 +85,7 @@ export function filterWallpapers(
       item.description,
       item.aspectRatio,
       item.orientation,
+      item.sourceType,
       ...item.tags,
       ...supportedFormatTerms,
     ]
@@ -49,4 +96,11 @@ export function filterWallpapers(
       .split(/\s+/)
       .every((term) => haystack.includes(term));
   });
+
+  if (sortBy === 'newest') {
+    return [...filtered].sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
+  }
+
+  // Featured keeps curated editorial interleaving order, lifting featured works slightly
+  return [...filtered].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 }

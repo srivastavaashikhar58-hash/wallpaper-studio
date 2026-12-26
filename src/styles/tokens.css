@@ -1,63 +1,54 @@
-/* Design tokens for Wallpaper Studio — Obsidian Editorial Dark Theme */
+/* Wallpaper Studio V2 — Pure Monochrome Design Tokens */
 
 :root {
-  /* Surfaces */
-  --bg-canvas: #08090b;
-  --bg-elevated: #101216;
-  --bg-surface: #15181e;
-  --bg-surface-hover: #1c2028;
-  --bg-glass: rgba(8, 9, 11, 0.78);
-  --bg-glass-strong: rgba(12, 14, 18, 0.9);
-  --bg-modal-backdrop: rgba(4, 5, 7, 0.88);
+  /* Pure Black & Dark Gray Surfaces */
+  --bg-canvas: #000000;
+  --bg-subtle: #080808;
+  --bg-surface: #0f0f0f;
+  --bg-elevated: #141414;
+  --bg-hover: #1c1c1c;
+  --bg-header: rgba(0, 0, 0, 0.9);
+  --bg-modal-backdrop: rgba(0, 0, 0, 0.92);
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Crisp Thin Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --border-solid: #262626;
 
-  /* Typography */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography — Modern Neo-Grotesque + Technical Mono */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Text colors */
-  --text-primary: #f4f2ee;
-  --text-secondary: #a1a6b2;
-  --text-muted: #6f7582;
-  --text-inverse: #0a0b0e;
+  /* Monochrome Text Hierarchy */
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --text-inverse: #000000;
 
-  /* Accents */
-  --accent-primary: #f4f2ee;
-  --accent-primary-hover: #ffffff;
-  --accent-favorite: #ff5c77;
-  --accent-favorite-soft: rgba(255, 92, 119, 0.16);
-  --accent-focus: #e6dfd3;
+  /* Pure White Primary Action */
+  --accent-primary: #ffffff;
+  --accent-primary-hover: #e5e5e5;
+  --accent-focus: #ffffff;
 
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 26px;
-  --radius-pill: 9999px;
+  /* Architectural Crisp Radii (minimal, no pill clutter) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 
-  /* Spacing & Layout */
-  --header-height: 68px;
+  /* Layout & Spacing */
+  --header-height: 56px;
   --page-max-width: 2560px;
   --gutter-mobile: 12px;
-  --gutter-tablet: 24px;
-  --gutter-desktop: 36px;
-  --gutter-ultrawide: 56px;
+  --gutter-tablet: 20px;
+  --gutter-desktop: 28px;
+  --gutter-ultrawide: 40px;
 
-  /* Shadows */
-  --shadow-card: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
-  --shadow-modal: 0 32px 96px -20px rgba(0, 0, 0, 0.92);
-  --shadow-toast: 0 18px 48px -12px rgba(0, 0, 0, 0.85);
-
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 160ms;
-  --duration-base: 260ms;
-  --duration-slow: 480ms;
+  /* Restrained Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-image: 360ms;
 }

@@ -2,19 +2,25 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { SearchX } from 'lucide-react';
 import { WALLPAPERS, CATEGORIES } from './data/wallpapers';
 import type {
+  DeviceFormatKey,
   FilterCategory,
+  ResolutionFilter,
+  SortOption,
   Wallpaper,
   WallpaperVariant,
 } from './types/wallpaper';
 import { useFavorites } from './hooks/useFavorites';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useSearchShortcut } from './hooks/useKeyboardNav';
-import { filterWallpapers } from './utils/filterWallpapers';
+import { filterAndSortWallpapers } from './utils/filterWallpapers';
 import { Header } from './components/Header';
 import { SearchAndFilters } from './components/SearchAndFilters';
 import { MasonryGrid } from './components/MasonryGrid';
 import { WallpaperModal } from './components/WallpaperModal';
 import { FavoritesPage } from './components/FavoritesPage';
+import { LiveWallpapersPage } from './components/LiveWallpapersPage';
+import { CreatePage } from './components/CreatePage';
+import { AccountPage } from './components/AccountPage';
 import { EmptyState } from './components/EmptyState';
 import { Toast, type ToastMessage } from './components/Toast';
 
@@ -31,6 +37,12 @@ export function App() {
   const [selectedCategory, setSelectedCategory] =
     useState<FilterCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [deviceFilter, setDeviceFilter] = useState<'all' | DeviceFormatKey>(
+    'all'
+  );
+  const [resolutionFilter, setResolutionFilter] =
+    useState<ResolutionFilter>('all');
+  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [activeWallpaperId, setActiveWallpaperId] = useState<string | null>(
     null
   );
@@ -48,35 +60,52 @@ export function App() {
       setToast({ id: Date.now(), text, tone });
       toastTimerRef.current = window.setTimeout(() => {
         setToast(null);
-      }, tone === 'error' ? 3800 : 2600);
+      }, tone === 'error' ? 3800 : 2400);
     },
     []
   );
 
+  const focusSearch = useCallback(() => {
+    if (route !== 'discover' && route !== 'wallpapers' && route !== 'ai') {
+      navigate('discover');
+      window.setTimeout(() => searchInputRef.current?.focus(), 60);
+    } else {
+      searchInputRef.current?.focus();
+    }
+  }, [route, navigate]);
+
   useSearchShortcut({
-    onFocusSearch: () => {
-      if (route !== 'discover') {
-        navigate('discover');
-        window.setTimeout(() => searchInputRef.current?.focus(), 60);
-      } else {
-        searchInputRef.current?.focus();
-      }
-    },
+    onFocusSearch: focusSearch,
     disabled: Boolean(activeWallpaperId),
   });
 
+  // Base pool depends on current section (`AI Wallpapers` shows only AI-generated artworks)
+  const sourcePool = useMemo(() => {
+    if (route === 'ai') {
+      return WALLPAPERS.filter((item) => item.sourceType === 'ai-generated');
+    }
+    return WALLPAPERS;
+  }, [route]);
+
   const categoryCounts = useMemo(() => {
-    const counts = { All: WALLPAPERS.length } as Record<FilterCategory, number>;
+    const counts = { All: sourcePool.length } as Record<FilterCategory, number>;
     CATEGORIES.forEach((cat) => {
       if (cat === 'All') return;
-      counts[cat] = WALLPAPERS.filter((item) => item.category === cat).length;
+      counts[cat] = sourcePool.filter((item) => item.category === cat).length;
     });
     return counts;
-  }, []);
+  }, [sourcePool]);
 
   const filteredWallpapers = useMemo(
-    () => filterWallpapers(WALLPAPERS, selectedCategory, searchQuery),
-    [selectedCategory, searchQuery]
+    () =>
+      filterAndSortWallpapers(sourcePool, {
+        category: selectedCategory,
+        searchQuery,
+        deviceFilter,
+        resolutionFilter,
+        sortBy,
+      }),
+    [sourcePool, selectedCategory, searchQuery, deviceFilter, resolutionFilter, sortBy]
   );
 
   const favoriteWallpapers = useMemo(() => {
@@ -99,6 +128,15 @@ export function App() {
     if (activeIndex >= 0) return activeList[activeIndex];
     return WALLPAPERS.find((item) => item.id === activeWallpaperId) ?? null;
   }, [activeIndex, activeList, activeWallpaperId]);
+
+  const relatedWallpapers = useMemo(() => {
+    if (!activeWallpaper) return [];
+    return WALLPAPERS.filter(
+      (item) =>
+        item.id !== activeWallpaper.id &&
+        item.category === activeWallpaper.category
+    ).slice(0, 3);
+  }, [activeWallpaper]);
 
   const handleOpenPreview = useCallback(
     (wallpaper: Wallpaper, triggerEl: HTMLElement | null) => {
@@ -131,9 +169,7 @@ export function App() {
     (wallpaper: Wallpaper) => {
       const added = toggleFavorite(wallpaper.id);
       showToast(
-        added
-          ? `Saved "${wallpaper.title}" to favorites`
-          : `Removed "${wallpaper.title}" from favorites`,
+        added ? `Saved "${wallpaper.title}"` : `Removed "${wallpaper.title}"`,
         added ? 'favorite' : 'default'
       );
     },
@@ -160,12 +196,93 @@ export function App() {
   );
 
   const hasActiveFilters =
-    selectedCategory !== 'All' || searchQuery.trim().length > 0;
+    selectedCategory !== 'All' ||
+    searchQuery.trim().length > 0 ||
+    deviceFilter !== 'all' ||
+    resolutionFilter !== 'all' ||
+    sortBy !== 'featured';
 
   const handleResetFilters = () => {
     setSelectedCategory('All');
     setSearchQuery('');
+    setDeviceFilter('all');
+    setResolutionFilter('all');
+    setSortBy('featured');
   };
+
+  const renderGalleryView = (
+    title?: string,
+    subtitle?: string,
+    showExtendedFilters = true
+  ) => (
+    <div className="page-container">
+      {title && (
+        <div className="section-header">
+          <div>
+            <h1 className="section-title">{title}</h1>
+            {subtitle && <p className="section-subtitle">{subtitle}</p>}
+          </div>
+          <span className="section-meta">{sourcePool.length} artworks</span>
+        </div>
+      )}
+
+      <SearchAndFilters
+        searchInputRef={searchInputRef}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        selectedCategory={selectedCategory}
+        onSelectCategory={setSelectedCategory}
+        categories={CATEGORIES}
+        categoryCounts={categoryCounts}
+        deviceFilter={deviceFilter}
+        onDeviceChange={setDeviceFilter}
+        resolutionFilter={resolutionFilter}
+        onResolutionChange={setResolutionFilter}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        showExtendedFilters={showExtendedFilters}
+      />
+
+      <div className="results-bar" aria-live="polite">
+        <span>
+          {filteredWallpapers.length}{' '}
+          {filteredWallpapers.length === 1 ? 'wallpaper' : 'wallpapers'}
+          {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
+          {deviceFilter !== 'all' ? ' · filtered by device' : ''}
+          {resolutionFilter !== 'all' ? ` · ${resolutionFilter.toUpperCase()}+` : ''}
+          {searchQuery.trim() ? ` · "${searchQuery.trim()}"` : ''}
+        </span>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="results-reset"
+            onClick={handleResetFilters}
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
+      {filteredWallpapers.length === 0 ? (
+        <EmptyState
+          icon={<SearchX size={20} strokeWidth={1.7} />}
+          title="No matching wallpapers"
+          description="Try clearing a filter or searching by mood, category, 4K, or aspect ratio (e.g. 21:9, 16:9, 9:16)."
+          actionLabel="Reset filters"
+          onAction={handleResetFilters}
+        />
+      ) : (
+        <MasonryGrid
+          wallpapers={filteredWallpapers}
+          isFavorite={isFavorite}
+          onSelect={handleOpenPreview}
+          onToggleFavorite={handleToggleFavorite}
+          ariaLabel="Wallpaper gallery"
+        />
+      )}
+    </div>
+  );
 
   return (
     <div className="app-shell">
@@ -177,10 +294,11 @@ export function App() {
         route={route}
         favoriteCount={favoriteCount}
         onNavigate={navigate}
+        onOpenSearch={focusSearch}
       />
 
       <main id="main-content" className="main-content">
-        {route === 'favorites' ? (
+        {route === 'favorites' && (
           <FavoritesPage
             wallpapers={favoriteWallpapers}
             isFavorite={isFavorite}
@@ -189,91 +307,38 @@ export function App() {
             onClearFavorites={handleClearFavorites}
             onExplore={() => navigate('discover')}
           />
-        ) : (
-          <div className="page-container">
-            <section className="hero-section">
-              <div>
-                <span className="hero-eyebrow">
-                  Curated High-Resolution Gallery
-                </span>
-                <h1 className="hero-title">
-                  Wallpaper <em>Studio</em>
-                </h1>
-                <p className="hero-subtitle">
-                  Quiet, dark-mode photography and digital studies tailored for
-                  phones, tablets, studio displays, and ultrawide canvases.
-                </p>
-              </div>
-
-              <div className="hero-meta" aria-label="Archive summary">
-                <span>
-                  <strong>{WALLPAPERS.length}</strong> artworks
-                </span>
-                <span>
-                  <strong>{CATEGORIES.length - 1}</strong> categories
-                </span>
-              </div>
-            </section>
-
-            <SearchAndFilters
-              searchInputRef={searchInputRef}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-              categories={CATEGORIES}
-              categoryCounts={categoryCounts}
-            />
-
-            <div className="results-bar" aria-live="polite">
-              <span>
-                {filteredWallpapers.length}{' '}
-                {filteredWallpapers.length === 1 ? 'wallpaper' : 'wallpapers'}
-                {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
-                {searchQuery.trim()
-                  ? ` matching "${searchQuery.trim()}"`
-                  : ''}
-              </span>
-
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  className="results-reset"
-                  onClick={handleResetFilters}
-                >
-                  Reset filters
-                </button>
-              )}
-            </div>
-
-            {filteredWallpapers.length === 0 ? (
-              <EmptyState
-                icon={<SearchX size={22} strokeWidth={1.7} />}
-                title="No matching wallpapers"
-                description="Try searching by title, mood, category, or a supported ratio like 16:9, 21:9, 3:4, or 9:16."
-                actionLabel="Show all wallpapers"
-                onAction={handleResetFilters}
-              />
-            ) : (
-              <MasonryGrid
-                wallpapers={filteredWallpapers}
-                isFavorite={isFavorite}
-                onSelect={handleOpenPreview}
-                onToggleFavorite={handleToggleFavorite}
-                ariaLabel="Discover wallpapers gallery"
-              />
-            )}
-          </div>
         )}
+
+        {route === 'live' && (
+          <LiveWallpapersPage onBrowseStatic={() => navigate('wallpapers')} />
+        )}
+
+        {route === 'create' && <CreatePage />}
+
+        {route === 'account' && <AccountPage />}
+
+        {route === 'discover' && renderGalleryView(undefined, undefined, true)}
+
+        {route === 'wallpapers' &&
+          renderGalleryView(
+            'Wallpapers',
+            'Full static library filtered by category, device format, and verified resolution.',
+            true
+          )}
+
+        {route === 'ai' &&
+          renderGalleryView(
+            'AI Wallpapers',
+            'AI-generated artworks labeled transparently with source notes and verified downloads.',
+            true
+          )}
       </main>
 
       <footer className="site-footer">
         <div className="page-container footer-inner">
-          <span>
-            Wallpaper Studio — Minimal dark curation for every display.
-          </span>
+          <span>Wallpaper Studio — V2 Preview (Pure Black Edition)</span>
           <span className="footer-mono">
-            Local catalog · Press / to search · Favorites saved in browser
+            Branch: v2 · Press / to search · Favorites stored locally
           </span>
         </div>
       </footer>
@@ -281,12 +346,14 @@ export function App() {
       {activeWallpaper && (
         <WallpaperModal
           wallpaper={activeWallpaper}
+          relatedWallpapers={relatedWallpapers}
           isFavorite={isFavorite(activeWallpaper.id)}
           hasPrev={activeIndex > 0}
           hasNext={activeIndex >= 0 && activeIndex < activeList.length - 1}
           onClose={handleClosePreview}
           onPrev={handlePrev}
           onNext={handleNext}
+          onSelectRelated={(rel) => setActiveWallpaperId(rel.id)}
           onToggleFavorite={handleToggleFavorite}
           onDownloaded={handleDownloaded}
           onDownloadError={handleDownloadError}

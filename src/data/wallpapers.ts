@@ -1,5 +1,6 @@
 import {
   DEVICE_FORMATS,
+  type ArtworkSourceType,
   type DeviceFormatKey,
   type FilterCategory,
   type Wallpaper,
@@ -19,6 +20,12 @@ interface ManifestEntry {
 
 const MANIFEST = manifestData as Record<string, ManifestEntry>;
 
+/**
+ * Active V2 discovery categories. The full taxonomy (`3D Art`, `Landscapes`,
+ * `Cyberpunk`, `Dark`, `Gradient`, `Texture`, `Anime`, `Live Wallpapers`)
+ * is supported by `WallpaperCategory` so new artworks appear automatically
+ * once added to the catalog without editing UI components.
+ */
 export const CATEGORIES: FilterCategory[] = [
   'All',
   'Nature',
@@ -40,9 +47,22 @@ type ArtworkMetadata = Omit<
   | 'variantsByFormat'
   | 'availableFormats'
   | 'missingFormatReason'
+  | 'mediaType'
+  | 'sourceType'
+  | 'usageRights'
+  | 'dateAdded'
 > & {
+  dateAdded: string;
+  sourceType: ArtworkSourceType;
+  usageRights?: string;
+  mediaType?: Wallpaper['mediaType'];
   missingFormatReason?: Partial<Record<DeviceFormatKey, string>>;
 };
+
+const PROCEDURAL_RIGHTS =
+  'Original procedural artwork rendered for Wallpaper Studio. Free for personal desktop and mobile wallpaper use.';
+const AI_RIGHTS =
+  'AI-generated artwork curated for Wallpaper Studio. Included for personal wallpaper use and portfolio demonstration.';
 
 function defaultMissingReason(
   orientation: Wallpaper['orientation'],
@@ -113,6 +133,10 @@ function hydrateArtwork(meta: ArtworkMetadata): Wallpaper {
 
   return {
     ...meta,
+    mediaType: meta.mediaType ?? 'static',
+    usageRights:
+      meta.usageRights ??
+      (meta.sourceType === 'procedural' ? PROCEDURAL_RIGHTS : AI_RIGHTS),
     thumbnailPath,
     thumbnailWidth: entry.thumbnailWidth,
     thumbnailHeight: entry.thumbnailHeight,
@@ -126,8 +150,8 @@ function hydrateArtwork(meta: ArtworkMetadata): Wallpaper {
 }
 
 /**
- * Editorial catalog metadata hydrated with verified on-disk device variants
- * from `generatedManifest.json`. Easy to replace with a CMS/backend API later.
+ * Structured catalog hydrated with verified on-disk files from `generatedManifest.json`.
+ * Adding a new artwork only requires an entry here and its verified assets in `public/wallpapers/`.
  */
 const ARTWORK_METADATA: ArtworkMetadata[] = [
   {
@@ -141,10 +165,13 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Curved raw brutalist concrete atrium illuminated by a diagonal shaft of warm golden sunlight',
     aspectRatio: '2:3',
     aspectValue: 832 / 1248,
-    dominantColor: '#1a1917',
+    dominantColor: '#111111',
     palette: ['#181716', '#4a4741', '#8e7c62', '#d7be92'],
     orientation: 'portrait',
     featured: true,
+    dateAdded: '2026-12-25',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated fine-art architectural generation (portrait master)' },
   },
   {
     id: 'space-eclipse-horizon',
@@ -157,10 +184,13 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Minimalist total solar eclipse rising behind a dark curved planet horizon in pitch-black space',
     aspectRatio: '16:9',
     aspectValue: 1344 / 756,
-    dominantColor: '#070709',
+    dominantColor: '#080808',
     palette: ['#050507', '#262320', '#7e766b', '#e8e2d5'],
     orientation: 'landscape',
     featured: true,
+    dateAdded: '2026-12-25',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated deep-space generation (16:9 master)' },
   },
   {
     id: 'nature-misty-fjord',
@@ -173,9 +203,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Moody Norwegian fjord at blue hour with sheer dark cliffs, low mist, and calm water reflections',
     aspectRatio: '3:4',
     aspectValue: 864 / 1152,
-    dominantColor: '#151c24',
+    dominantColor: '#0d0d0d',
     palette: ['#0f161d', '#2b3947', '#556778', '#98a6b5'],
     orientation: 'portrait',
+    dateAdded: '2026-12-24',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated landscape generation (3:4 master)' },
   },
   {
     id: 'abstract-liquid-glass',
@@ -188,9 +221,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Curved frosted glass ribbons casting soft optical caustics on a deep dark studio backdrop',
     aspectRatio: '1:1',
     aspectValue: 1,
-    dominantColor: '#141517',
+    dominantColor: '#101010',
     palette: ['#0b0c0e', '#404347', '#8f9397', '#d8d5ce'],
     orientation: 'square',
+    dateAdded: '2026-12-24',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated optical abstract generation (1:1 master)' },
     missingFormatReason: {
       'phone-9-16': 'Horizontal glass loop clips tightly in a 9:16 frame — portrait variant pending.',
     },
@@ -202,14 +238,16 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     category: 'Digital Art',
     tags: ['monolith', 'sci-fi', 'amber', 'mist', 'render', 'dark', '4k'],
     description:
-      'A towering matte obsidian monolith bisects a misty volcanic basin with a solitary warm amber slit mirrored in damp basalt. Rendered natively for every device ratio up to 4K.',
+      'A towering matte obsidian monolith bisects a misty volcanic basin with a solitary amber slit mirrored in damp basalt. Rendered natively for every device ratio up to 4K.',
     alt: 'Tall dark obsidian monolith with a glowing vertical amber slit standing in a misty dark valley',
     aspectRatio: '2:3',
     aspectValue: 900 / 1350,
-    dominantColor: '#15100d',
+    dominantColor: '#0c0c0c',
     palette: ['#0a0909', '#30231b', '#8d5630', '#f4be7b'],
     orientation: 'portrait',
     featured: true,
+    dateAdded: '2026-12-25',
+    sourceType: 'procedural',
   },
   {
     id: 'nature-obsidian-dunes',
@@ -222,10 +260,13 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Minimalist aerial photograph of desert sand dunes at twilight with warm amber ridge lines',
     aspectRatio: '16:9',
     aspectValue: 1344 / 756,
-    dominantColor: '#161b25',
+    dominantColor: '#101010',
     palette: ['#131822', '#2b3140', '#7c655c', '#d5a382'],
     orientation: 'landscape',
     featured: true,
+    dateAdded: '2026-12-24',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated aerial desert generation (16:9 master)' },
   },
   {
     id: 'abstract-silk-waves',
@@ -238,9 +279,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Flowing waves of matte obsidian charcoal silk and warm brushed champagne fabric',
     aspectRatio: '3:4',
     aspectValue: 864 / 1152,
-    dominantColor: '#141312',
+    dominantColor: '#0e0e0e',
     palette: ['#0b0b0c', '#292a2c', '#7f6d5a', '#c9b296'],
     orientation: 'portrait',
+    dateAdded: '2026-12-23',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated tactile fabric generation (3:4 master)' },
     missingFormatReason: {
       'phone-9-195': 'Wide diagonal silk waves would clip awkwardly at 9:19.5 — tall variant pending.',
     },
@@ -256,9 +300,11 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Minimalist ultrawide seascape dissolving into pale silver-slate morning mist',
     aspectRatio: '21:9',
     aspectValue: 1680 / 720,
-    dominantColor: '#1d242e',
+    dominantColor: '#121212',
     palette: ['#121821', '#2f3a47', '#636e7a', '#b6bdc5'],
     orientation: 'ultrawide',
+    dateAdded: '2026-12-25',
+    sourceType: 'procedural',
   },
   {
     id: 'space-crimson-nebula',
@@ -271,9 +317,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Deep space nebula with restrained dark copper, smoked rose, and indigo gas clouds',
     aspectRatio: '3:4',
     aspectValue: 864 / 1152,
-    dominantColor: '#110d12',
+    dominantColor: '#0b0b0b',
     palette: ['#070609', '#231b25', '#58414b', '#a87d76'],
     orientation: 'portrait',
+    dateAdded: '2026-12-23',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated nebula generation (3:4 master)' },
   },
   {
     id: 'digital-synth-topography',
@@ -286,9 +335,11 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Dark topographic canyon landscape rendered with crisp fine ivory and silver contour lines',
     aspectRatio: '16:9',
     aspectValue: 1440 / 810,
-    dominantColor: '#0c1018',
+    dominantColor: '#0a0a0a',
     palette: ['#080b12', '#17202e', '#4c5767', '#d8d5cd'],
     orientation: 'landscape',
+    dateAdded: '2026-12-25',
+    sourceType: 'procedural',
   },
   {
     id: 'minimal-paper-arches',
@@ -297,13 +348,15 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     category: 'Minimal',
     tags: ['paper', 'arches', 'monochrome', 'geometric', 'shadow', 'texture', '4k'],
     description:
-      'Concentric cutouts of tactile matte charcoal cotton paper step back in soft graduated warmth and gallery silence. Rendered natively for every device ratio up to 4K.',
+      'Concentric cutouts of tactile matte charcoal cotton paper step back in soft graduated depth. Rendered natively for every device ratio up to 4K.',
     alt: 'Minimalist layered charcoal and warm ash paper arches casting soft directional shadows',
     aspectRatio: '3:4',
     aspectValue: 960 / 1280,
-    dominantColor: '#222120',
+    dominantColor: '#141414',
     palette: ['#1a1b1d', '#3e3f41', '#696660', '#9f998e'],
     orientation: 'portrait',
+    dateAdded: '2026-12-24',
+    sourceType: 'procedural',
   },
   {
     id: 'space-lunar-crater',
@@ -316,9 +369,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'High-contrast monochrome close-up of lunar impact craters along the shadow terminator',
     aspectRatio: '1:1',
     aspectValue: 1,
-    dominantColor: '#19191a',
+    dominantColor: '#121212',
     palette: ['#050506', '#333335', '#777779', '#c8c8c6'],
     orientation: 'square',
+    dateAdded: '2026-12-23',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated monochrome lunar study (1:1 master)' },
   },
   {
     id: 'nature-emerald-canopy',
@@ -331,9 +387,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Overhead aerial view of a dense misty emerald evergreen pine forest canopy',
     aspectRatio: '2:3',
     aspectValue: 832 / 1248,
-    dominantColor: '#18211b',
+    dominantColor: '#0e110f',
     palette: ['#121814', '#263428', '#465845', '#7d8a7a'],
     orientation: 'portrait',
+    dateAdded: '2026-12-22',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated aerial canopy generation (2:3 master)' },
   },
   {
     id: 'arch-horizon-colonnade',
@@ -346,9 +405,11 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Minimalist cantilevered concrete pavilion with warm glowing window reflected in a dark dusk pool',
     aspectRatio: '16:9',
     aspectValue: 1440 / 810,
-    dominantColor: '#141214',
+    dominantColor: '#0d0d0d',
     palette: ['#090b12', '#262426', '#866958', '#d2a27d'],
     orientation: 'landscape',
+    dateAdded: '2026-12-25',
+    sourceType: 'procedural',
   },
   {
     id: 'digital-lunar-halo',
@@ -361,9 +422,11 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Dark matte obsidian sphere encircled by soft warm bronze and cool silver-blue corona glow',
     aspectRatio: '4:5',
     aspectValue: 960 / 1200,
-    dominantColor: '#18181c',
+    dominantColor: '#101010',
     palette: ['#0a0a0d', '#3e4754', '#9aa6b4', '#c9b497'],
     orientation: 'portrait',
+    dateAdded: '2026-12-24',
+    sourceType: 'procedural',
   },
   {
     id: 'abstract-mineral-strata',
@@ -376,9 +439,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Overhead macro texture of layered dark basalt stone with whisper-thin gold mineral veins',
     aspectRatio: '16:9',
     aspectValue: 1344 / 756,
-    dominantColor: '#1b1d1e',
+    dominantColor: '#111111',
     palette: ['#101213', '#2d3031', '#696863', '#a99364'],
     orientation: 'landscape',
+    dateAdded: '2026-12-22',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated geological macro generation (16:9 master)' },
   },
   {
     id: 'arch-glass-monolith',
@@ -391,9 +457,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Looking straight up between two symmetrical dark glass skyscrapers framing a sliver of pale sky',
     aspectRatio: '3:4',
     aspectValue: 864 / 1152,
-    dominantColor: '#171b21',
+    dominantColor: '#0e0f10',
     palette: ['#0a0d12', '#262d36', '#56616f', '#b2bac4'],
     orientation: 'portrait',
+    dateAdded: '2026-12-22',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated architectural symmetry generation (3:4 master)' },
   },
   {
     id: 'minimal-frosted-arc',
@@ -406,9 +475,12 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     alt: 'Minimalist macro composition of curved frosted translucent glass arcs on a deep black backdrop',
     aspectRatio: '1:1',
     aspectValue: 1,
-    dominantColor: '#141517',
+    dominantColor: '#101010',
     palette: ['#0c0d0e', '#363b3e', '#868b8d', '#d2d0ca'],
     orientation: 'square',
+    dateAdded: '2026-12-21',
+    sourceType: 'ai-generated',
+    generationMeta: { note: 'Curated minimal glass generation (1:1 master)' },
     missingFormatReason: {
       'phone-9-16': 'Wide curved arc loses symmetry in a 9:16 crop — portrait variant pending.',
     },

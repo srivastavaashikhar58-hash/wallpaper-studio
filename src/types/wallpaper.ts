@@ -4,11 +4,34 @@ export type WallpaperCategory =
   | 'Architecture'
   | 'Abstract'
   | 'Minimal'
-  | 'Digital Art';
+  | 'Digital Art'
+  | '3D Art'
+  | 'Landscapes'
+  | 'Cyberpunk'
+  | 'Dark'
+  | 'Gradient'
+  | 'Texture'
+  | 'Anime'
+  | 'Live Wallpapers';
 
 export type FilterCategory = 'All' | WallpaperCategory;
 
-export type AppRoute = 'discover' | 'favorites';
+export type AppRoute =
+  | 'discover'
+  | 'wallpapers'
+  | 'live'
+  | 'ai'
+  | 'create'
+  | 'favorites'
+  | 'account';
+
+export type MediaType = 'static' | 'live';
+
+export type ArtworkSourceType = 'procedural' | 'ai-generated' | 'photography';
+
+export type SortOption = 'featured' | 'newest';
+
+export type ResolutionFilter = 'all' | '4k' | '2k' | 'hd';
 
 export type DeviceFormatKey =
   | 'phone-9-195'
@@ -33,7 +56,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'phone-9-195',
     label: 'Phone Tall',
-    shortLabel: 'Phone',
+    shortLabel: '9:19.5',
     aspectRatio: '9:19.5',
     filenameRatio: '9x19.5',
     aspectValue: 9 / 19.5,
@@ -43,7 +66,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'phone-9-16',
     label: 'Phone',
-    shortLabel: 'Phone',
+    shortLabel: '9:16',
     aspectRatio: '9:16',
     filenameRatio: '9x16',
     aspectValue: 9 / 16,
@@ -53,7 +76,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'tablet-portrait-3-4',
     label: 'Tablet Portrait',
-    shortLabel: 'Tablet',
+    shortLabel: '3:4',
     aspectRatio: '3:4',
     filenameRatio: '3x4',
     aspectValue: 3 / 4,
@@ -63,7 +86,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'tablet-landscape-4-3',
     label: 'Tablet Landscape',
-    shortLabel: 'Tablet',
+    shortLabel: '4:3',
     aspectRatio: '4:3',
     filenameRatio: '4x3',
     aspectValue: 4 / 3,
@@ -73,7 +96,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'desktop-16-9',
     label: 'Desktop',
-    shortLabel: 'Desktop',
+    shortLabel: '16:9',
     aspectRatio: '16:9',
     filenameRatio: '16x9',
     aspectValue: 16 / 9,
@@ -83,7 +106,7 @@ export const DEVICE_FORMATS: DeviceFormatDefinition[] = [
   {
     key: 'ultrawide-21-9',
     label: 'Ultrawide',
-    shortLabel: 'Ultrawide',
+    shortLabel: '21:9',
     aspectRatio: '21:9',
     filenameRatio: '21x9',
     aspectValue: 21 / 9,
@@ -108,7 +131,7 @@ export interface WallpaperVariant {
   filePath: string;
   width: number;
   height: number;
-  fileFormat: 'JPG' | 'PNG' | 'WEBP';
+  fileFormat: 'JPG' | 'PNG' | 'WEBP' | 'MP4' | 'MOV';
   fileSizeBytes: number;
   fileSizeLabel: string;
 }
@@ -133,6 +156,19 @@ export interface Wallpaper {
   palette: string[];
   orientation: 'portrait' | 'landscape' | 'square' | 'ultrawide';
   featured?: boolean;
+  /** Date added in ISO format (YYYY-MM-DD) for newest sorting. */
+  dateAdded: string;
+  /** Media classification for V2 static vs live sections. */
+  mediaType: MediaType;
+  /** Provenance label shown transparently on previews & AI gallery. */
+  sourceType: ArtworkSourceType;
+  /** Plain-language usage rights notice. */
+  usageRights: string;
+  /** Optional generation metadata for AI-created artworks when known. */
+  generationMeta?: {
+    model?: string;
+    note?: string;
+  };
   /** Real image variants organized by supported device format. */
   variantsByFormat: Partial<Record<DeviceFormatKey, WallpaperVariant[]>>;
   /** Ordered list of device formats that have real verified image assets. */

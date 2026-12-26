@@ -24,33 +24,47 @@ import { downloadWallpaperVariant } from '../utils/download';
 
 interface WallpaperModalProps {
   wallpaper: Wallpaper;
+  relatedWallpapers: Wallpaper[];
   isFavorite: boolean;
   hasPrev: boolean;
   hasNext: boolean;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
+  onSelectRelated: (wallpaper: Wallpaper) => void;
   onToggleFavorite: (wallpaper: Wallpaper) => void;
-  onDownloaded: (wallpaper: Wallpaper, variant: WallpaperVariant, filename: string) => void;
+  onDownloaded: (
+    wallpaper: Wallpaper,
+    variant: WallpaperVariant,
+    filename: string
+  ) => void;
   onDownloadError: (message: string) => void;
 }
 
-function FormatIcon({ group }: { group: 'phone' | 'tablet' | 'desktop' | 'ultrawide' }) {
-  if (group === 'phone') return <Smartphone size={14} strokeWidth={1.8} aria-hidden="true" />;
-  if (group === 'tablet') {
-    return <Tablet size={14} strokeWidth={1.8} aria-hidden="true" />;
+function FormatIcon({
+  group,
+}: {
+  group: 'phone' | 'tablet' | 'desktop' | 'ultrawide';
+}) {
+  if (group === 'phone') {
+    return <Smartphone size={13} strokeWidth={1.8} aria-hidden="true" />;
   }
-  return <Monitor size={14} strokeWidth={1.8} aria-hidden="true" />;
+  if (group === 'tablet') {
+    return <Tablet size={13} strokeWidth={1.8} aria-hidden="true" />;
+  }
+  return <Monitor size={13} strokeWidth={1.8} aria-hidden="true" />;
 }
 
 export function WallpaperModal({
   wallpaper,
+  relatedWallpapers,
   isFavorite,
   hasPrev,
   hasNext,
   onClose,
   onPrev,
   onNext,
+  onSelectRelated,
   onToggleFavorite,
   onDownloaded,
   onDownloadError,
@@ -78,7 +92,6 @@ export function WallpaperModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Sync format & variant cleanly whenever user switches artwork
   useEffect(() => {
     const nextFormat = defaultFormat;
     setSelectedFormat(nextFormat);
@@ -111,7 +124,6 @@ export function WallpaperModal({
 
   const previewSrc = selectedVariant?.filePath ?? wallpaper.previewFallbackPath;
 
-  // Reset image load state when preview source changes
   useEffect(() => {
     setImageFailed(false);
     setImageLoading(true);
@@ -119,7 +131,6 @@ export function WallpaperModal({
     setJustDownloaded(false);
   }, [previewSrc]);
 
-  // Focus close button on mount & lock page scrolling
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -130,7 +141,6 @@ export function WallpaperModal({
     };
   }, []);
 
-  // Keyboard navigation: Esc to close, Left/Right arrows, Tab trap
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -211,9 +221,7 @@ export function WallpaperModal({
     <div
       className="modal-backdrop"
       onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
+        if (event.target === event.currentTarget) onClose();
       }}
       role="presentation"
     >
@@ -239,11 +247,10 @@ export function WallpaperModal({
             onClick={onClose}
             aria-label="Close preview"
           >
-            <X size={18} strokeWidth={1.9} aria-hidden="true" />
+            <X size={17} strokeWidth={1.85} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Left / Top Preview Stage */}
         <div className="modal-stage">
           {hasPrev && (
             <button
@@ -252,20 +259,20 @@ export function WallpaperModal({
               onClick={onPrev}
               aria-label="Previous wallpaper"
             >
-              <ChevronLeft size={20} strokeWidth={1.9} aria-hidden="true" />
+              <ChevronLeft size={18} strokeWidth={1.85} aria-hidden="true" />
             </button>
           )}
 
           <div className="modal-image-frame">
             {imageLoading && !imageFailed && (
               <div className="modal-image-loader" aria-hidden="true">
-                <Loader2 size={20} className="spin-icon" />
+                <Loader2 size={18} className="spin-icon" />
               </div>
             )}
 
             {imageFailed ? (
               <div className="modal-image-error" role="alert">
-                <ImageOff size={26} strokeWidth={1.6} aria-hidden="true" />
+                <ImageOff size={22} strokeWidth={1.6} aria-hidden="true" />
                 <span>Failed to load preview image</span>
               </div>
             ) : (
@@ -290,7 +297,7 @@ export function WallpaperModal({
               onClick={onNext}
               aria-label="Next wallpaper"
             >
-              <ChevronRight size={20} strokeWidth={1.9} aria-hidden="true" />
+              <ChevronRight size={18} strokeWidth={1.85} aria-hidden="true" />
             </button>
           )}
 
@@ -311,34 +318,34 @@ export function WallpaperModal({
           </div>
         </div>
 
-        {/* Right / Bottom Info & Controls Panel */}
         <div className="modal-details">
           <div>
-            <div className="modal-category-row">
-              <span className="modal-category-badge">{wallpaper.category}</span>
-              <span
-                className="modal-category-badge"
-                style={{ textTransform: 'capitalize' }}
-              >
-                {wallpaper.orientation}
+            <div className="modal-badges">
+              <span className="meta-tag">{wallpaper.category}</span>
+              <span className="meta-tag">
+                {wallpaper.sourceType === 'ai-generated'
+                  ? 'AI-Generated'
+                  : 'Procedural Master'}
               </span>
+              <span className="meta-tag">{wallpaper.orientation}</span>
             </div>
 
             <h2 id="modal-wallpaper-title" className="modal-title">
               {wallpaper.title}
             </h2>
-            <p className="modal-creator">Curated by {wallpaper.creator}</p>
+            <p className="modal-creator">
+              {wallpaper.creator} · Added {wallpaper.dateAdded}
+            </p>
             <p id="modal-wallpaper-desc" className="modal-description">
               {wallpaper.description}
             </p>
           </div>
 
-          {/* Device Format Selector */}
           <div>
-            <div className="section-label">
+            <div className="panel-label">
               <span>Device Format</span>
               <span>
-                {wallpaper.availableFormats.length} of {DEVICE_FORMATS.length} available
+                {wallpaper.availableFormats.length}/{DEVICE_FORMATS.length} available
               </span>
             </div>
 
@@ -381,75 +388,63 @@ export function WallpaperModal({
             </div>
 
             {unavailableCount > 0 && (
-              <p className="format-availability-note">
-                Some aspect ratios are marked <strong>N/A</strong> because this
-                source composition lacks a native or high-quality crop for those
-                displays.
+              <p className="format-note">
+                Unavailable ratios are marked N/A because this source lacks a
+                native or high-resolution crop for those screens.
               </p>
             )}
           </div>
 
-          {/* Resolution Variants for Selected Format */}
           <div>
-            <div className="section-label">
+            <div className="panel-label">
               <span>
                 {activeFormatMeta
                   ? `${activeFormatMeta.label} Resolutions`
-                  : 'Available Resolutions'}
+                  : 'Resolutions'}
               </span>
-              <span>
-                {variantsForFormat.length}{' '}
-                {variantsForFormat.length === 1 ? 'file' : 'files'}
-              </span>
+              <span>{variantsForFormat.length} file{variantsForFormat.length === 1 ? '' : 's'}</span>
             </div>
 
-            {variantsForFormat.length === 0 ? (
-              <div className="variant-empty">
-                No downloadable file is available for this format yet.
-              </div>
-            ) : (
-              <div
-                className="variant-list"
-                role="radiogroup"
-                aria-label="Choose download resolution"
-              >
-                {variantsForFormat.map((variant) => {
-                  const isSelected = selectedVariant?.id === variant.id;
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      className={`variant-option ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => {
-                        setSelectedVariantId(variant.id);
-                        setDownloadError(null);
-                        setJustDownloaded(false);
-                      }}
-                    >
-                      <span className="variant-left">
-                        <span className="variant-name">{variant.label}</span>
-                        <span className="variant-hint">
-                          {activeFormatMeta?.aspectRatio} · {variant.fileFormat}
-                        </span>
+            <div
+              className="variant-list"
+              role="radiogroup"
+              aria-label="Choose download resolution"
+            >
+              {variantsForFormat.map((variant) => {
+                const isSelected = selectedVariant?.id === variant.id;
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    className={`variant-option ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => {
+                      setSelectedVariantId(variant.id);
+                      setDownloadError(null);
+                      setJustDownloaded(false);
+                    }}
+                  >
+                    <span className="variant-left">
+                      <span className="variant-name">{variant.label}</span>
+                      <span className="variant-hint">
+                        {activeFormatMeta?.aspectRatio} · {variant.fileFormat}
                       </span>
-                      <span className="variant-right">
-                        <span className="variant-dims">
-                          {variant.width} × {variant.height}
-                        </span>
-                        <span className="variant-size">
-                          {variant.fileSizeLabel}
-                        </span>
+                    </span>
+                    <span className="variant-right">
+                      <span className="variant-dims">
+                        {variant.width} × {variant.height}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+                      <span className="variant-size">
+                        {variant.fileSizeLabel}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Verified File Specs & Color Palette */}
           <div className="specs-grid">
             <div className="spec-box">
               <span className="spec-label">Actual File</span>
@@ -460,7 +455,7 @@ export function WallpaperModal({
               </span>
             </div>
             <div className="spec-box">
-              <span className="spec-label">Color Tone</span>
+              <span className="spec-label">Palette</span>
               <div className="palette-row" aria-label="Color palette swatches">
                 {wallpaper.palette.map((color) => (
                   <span
@@ -474,24 +469,13 @@ export function WallpaperModal({
             </div>
           </div>
 
-          {/* Tags */}
-          <div className="modal-tags" aria-label="Tags">
-            {wallpaper.tags.map((tag) => (
-              <span key={tag} className="tag-chip">
-                #{tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Download error notice */}
           {downloadError && (
             <div className="modal-error-banner" role="alert">
-              <AlertCircle size={16} strokeWidth={1.9} aria-hidden="true" />
+              <AlertCircle size={15} strokeWidth={1.9} aria-hidden="true" />
               <span>{downloadError}</span>
             </div>
           )}
 
-          {/* Primary Actions */}
           <div className="modal-actions">
             <button
               type="button"
@@ -501,16 +485,16 @@ export function WallpaperModal({
               aria-label={
                 isFavorite
                   ? `Remove ${wallpaper.title} from favorites`
-                  : `Add ${wallpaper.title} to favorites`
+                  : `Save ${wallpaper.title} to favorites`
               }
             >
               <Heart
-                size={17}
-                strokeWidth={1.9}
+                size={15}
+                strokeWidth={1.85}
                 fill={isFavorite ? 'currentColor' : 'none'}
                 aria-hidden="true"
               />
-              <span>{isFavorite ? 'Saved' : 'Favorite'}</span>
+              <span>{isFavorite ? 'Saved' : 'Save'}</span>
             </button>
 
             <button
@@ -521,17 +505,17 @@ export function WallpaperModal({
             >
               {isDownloading ? (
                 <>
-                  <Loader2 size={17} className="spin-icon" aria-hidden="true" />
-                  <span>Downloading…</span>
+                  <Loader2 size={15} className="spin-icon" aria-hidden="true" />
+                  <span>Downloading...</span>
                 </>
               ) : justDownloaded ? (
                 <>
-                  <Check size={17} strokeWidth={2.2} aria-hidden="true" />
+                  <Check size={15} strokeWidth={2.2} aria-hidden="true" />
                   <span>Downloaded</span>
                 </>
               ) : (
                 <>
-                  <Download size={17} strokeWidth={2} aria-hidden="true" />
+                  <Download size={15} strokeWidth={2} aria-hidden="true" />
                   <span>
                     Download{' '}
                     {selectedVariant
@@ -542,6 +526,42 @@ export function WallpaperModal({
               )}
             </button>
           </div>
+
+          {relatedWallpapers.length > 0 && (
+            <div>
+              <div className="panel-label">
+                <span>Related in {wallpaper.category}</span>
+              </div>
+              <div className="related-strip">
+                {relatedWallpapers.map((rel) => (
+                  <button
+                    key={rel.id}
+                    type="button"
+                    className="related-card"
+                    onClick={() => onSelectRelated(rel)}
+                    aria-label={`Preview related wallpaper ${rel.title}`}
+                    title={rel.title}
+                  >
+                    <img
+                      src={rel.thumbnailPath}
+                      alt={rel.alt}
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="modal-tags" aria-label="Tags">
+            {wallpaper.tags.map((tag) => (
+              <span key={tag} className="tag-chip">
+                #{tag}
+              </span>
+            ))}
+          </div>
+
+          <div className="modal-rights-note">{wallpaper.usageRights}</div>
 
           <div className="modal-keyboard-hint" aria-hidden="true">
             <span>

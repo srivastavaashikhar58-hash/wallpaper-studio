@@ -22,50 +22,41 @@ export function FavoritesPage({
 }: FavoritesPageProps) {
   return (
     <div className="page-container">
-      <section className="hero-section">
+      <div className="section-header">
         <div>
-          <span className="hero-eyebrow">Saved Locally · This Device</span>
-          <h1 className="hero-title">
-            Your <em>Favorites</em>
-          </h1>
-          <p className="hero-subtitle">
-            Every artwork you save stays stored right in your browser so your
-            personal collection is waiting whenever you return.
+          <h1 className="section-title">Favorites</h1>
+          <p className="section-subtitle">
+            Saved locally in this browser until accounts sync in Phase 4.
           </p>
         </div>
-
-        <div className="hero-meta">
-          <span>
-            <strong>{wallpapers.length}</strong>{' '}
-            {wallpapers.length === 1 ? 'saved frame' : 'saved frames'}
-          </span>
-        </div>
-      </section>
+        <span className="section-meta">
+          {wallpapers.length} {wallpapers.length === 1 ? 'item' : 'items'}
+        </span>
+      </div>
 
       {wallpapers.length === 0 ? (
         <EmptyState
-          icon={<Heart size={22} strokeWidth={1.7} />}
-          title="No favorites yet"
-          description="Tap the heart on any wallpaper while exploring to curate your own personal dark-mode gallery."
-          actionLabel="Explore collection"
-          actionIcon={<Compass size={16} strokeWidth={1.9} />}
+          icon={<Heart size={20} strokeWidth={1.7} />}
+          title="No saved wallpapers"
+          description="Save any artwork from Discover, Wallpapers, or AI Wallpapers to build your local collection."
+          actionLabel="Browse Discover"
+          actionIcon={<Compass size={15} strokeWidth={1.9} />}
           onAction={onExplore}
         />
       ) : (
         <>
           <div className="favorites-toolbar">
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-              Showing {wallpapers.length}{' '}
-              {wallpapers.length === 1 ? 'wallpaper' : 'wallpapers'} in your
-              collection
+            <span className="section-meta">
+              Showing {wallpapers.length} saved
             </span>
 
             <button
               type="button"
-              className="btn-danger-ghost"
+              className="btn-secondary"
+              style={{ height: '34px', padding: '0 12px', fontSize: '0.857rem' }}
               onClick={onClearFavorites}
             >
-              <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
+              <Trash2 size={13} strokeWidth={1.8} aria-hidden="true" />
               <span>Clear all</span>
             </button>
           </div>

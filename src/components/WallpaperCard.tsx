@@ -22,18 +22,26 @@ export function WallpaperCard({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const formatCount = wallpaper.availableFormats.length;
+  const has4K = wallpaper.variantsByFormat['desktop-16-9']?.some(
+    (v) => v.width >= 3840
+  );
+  const badgeLabel =
+    wallpaper.sourceType === 'ai-generated'
+      ? 'AI'
+      : has4K
+        ? '4K'
+        : null;
 
   return (
     <article
       className="wallpaper-card"
-      style={{ animationDelay: `${Math.min(animationIndex * 24, 240)}ms` }}
+      style={{ animationDelay: `${Math.min(animationIndex * 18, 180)}ms` }}
     >
       <button
         type="button"
         className="wallpaper-card-trigger"
         onClick={(event) => onSelect(wallpaper, event.currentTarget)}
-        aria-label={`Preview ${wallpaper.title}, ${wallpaper.category}, ${wallpaper.aspectRatio}, ${formatCount} device ${formatCount === 1 ? 'format' : 'formats'}`}
+        aria-label={`Preview ${wallpaper.title}, ${wallpaper.category}, ${wallpaper.aspectRatio}`}
       >
         <div
           className="wallpaper-card-media"
@@ -43,8 +51,12 @@ export function WallpaperCard({
           }}
         >
           {failed ? (
-            <div className="wallpaper-card-fallback" role="img" aria-label={wallpaper.alt}>
-              <ImageOff size={20} strokeWidth={1.6} aria-hidden="true" />
+            <div
+              className="wallpaper-card-fallback"
+              role="img"
+              aria-label={wallpaper.alt}
+            >
+              <ImageOff size={18} strokeWidth={1.6} aria-hidden="true" />
               <span className="fallback-title">{wallpaper.title}</span>
               <span className="fallback-meta">Preview unavailable</span>
             </div>
@@ -64,12 +76,16 @@ export function WallpaperCard({
           )}
         </div>
 
+        {badgeLabel && (
+          <span className="card-source-badge" aria-hidden="true">
+            {badgeLabel}
+          </span>
+        )}
+
         <div className="wallpaper-card-overlay" aria-hidden="true">
           <h3 className="wallpaper-card-title">{wallpaper.title}</h3>
           <div className="wallpaper-card-meta">
-            <span>
-              {wallpaper.category} · {formatCount} {formatCount === 1 ? 'format' : 'formats'}
-            </span>
+            <span>{wallpaper.category}</span>
             <span className="wallpaper-card-ratio">{wallpaper.aspectRatio}</span>
           </div>
         </div>
@@ -90,8 +106,8 @@ export function WallpaperCard({
         aria-pressed={isFavorite}
       >
         <Heart
-          size={15}
-          strokeWidth={1.9}
+          size={14}
+          strokeWidth={1.85}
           fill={isFavorite ? 'currentColor' : 'none'}
           aria-hidden="true"
         />
