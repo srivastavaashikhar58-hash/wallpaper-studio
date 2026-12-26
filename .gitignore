@@ -11,6 +11,9 @@ dist-ssr/
 *.sb-*
 coverage/
 
+# Unpublished user-supplied review staging (NEVER commit private/unreviewed images)
+_unpublished_review/
+
 # Environment variables
 .env
 .env.*
