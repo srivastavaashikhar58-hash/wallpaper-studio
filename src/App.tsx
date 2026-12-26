@@ -10,6 +10,7 @@ import type {
   WallpaperVariant,
 } from './types/wallpaper';
 import { useFavorites } from './hooks/useFavorites';
+import { useAuth } from './hooks/useAuth';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useSearchShortcut } from './hooks/useKeyboardNav';
 import { filterAndSortWallpapers } from './utils/filterWallpapers';
@@ -26,13 +27,21 @@ import { Toast, type ToastMessage } from './components/Toast';
 
 export function App() {
   const { route, navigate } = useHashRoute();
+  const auth = useAuth();
   const {
     favoriteIds,
     favoriteCount,
+    isCloudMode,
+    cloudLoading,
+    syncing,
+    syncError,
+    pendingLocalCount,
     isFavorite,
     toggleFavorite,
     clearFavorites,
-  } = useFavorites();
+    syncLocalFavoritesToCloud,
+    dismissLocalSync,
+  } = useFavorites(auth.user);
 
   const [selectedCategory, setSelectedCategory] =
     useState<FilterCategory>('All');
@@ -214,6 +223,13 @@ export function App() {
     resolutionFilter !== 'all' ||
     sortBy !== 'featured';
 
+  const handleSyncLocal = useCallback(async () => {
+    const res = await syncLocalFavoritesToCloud();
+    if (res.message) {
+      showToast(res.message, res.ok ? 'default' : 'error');
+    }
+  }, [syncLocalFavoritesToCloud, showToast]);
+
   const handleResetFilters = () => {
     setSelectedCategory('All');
     setSearchQuery('');
@@ -313,10 +329,17 @@ export function App() {
         {route === 'favorites' && (
           <FavoritesPage
             wallpapers={favoriteWallpapers}
+            isCloudMode={isCloudMode}
+            cloudLoading={cloudLoading}
+            pendingLocalCount={pendingLocalCount}
+            syncing={syncing}
+            syncError={syncError}
             isFavorite={isFavorite}
             onSelect={handleOpenPreview}
             onToggleFavorite={handleToggleFavorite}
             onClearFavorites={handleClearFavorites}
+            onSyncLocal={handleSyncLocal}
+            onDismissSync={dismissLocalSync}
             onExplore={() => navigate('discover')}
           />
         )}
@@ -329,7 +352,25 @@ export function App() {
 
         {route === 'create' && <CreatePage />}
 
-        {route === 'account' && <AccountPage />}
+        {route === 'account' && (
+          <AccountPage
+            isConfigured={auth.isConfigured}
+            user={auth.user}
+            loading={auth.loading}
+            authError={auth.authError}
+            favoriteCount={favoriteCount}
+            pendingLocalCount={pendingLocalCount}
+            syncing={syncing}
+            syncError={syncError}
+            onSignIn={auth.signIn}
+            onSignUp={auth.signUp}
+            onSignOut={auth.signOut}
+            onDeleteAccount={auth.deleteAccount}
+            onSyncLocalFavorites={syncLocalFavoritesToCloud}
+            onClearError={auth.clearError}
+            onNotify={(text, tone) => showToast(text, tone ?? 'default')}
+          />
+        )}
 
         {route === 'discover' && renderGalleryView(undefined, undefined, true)}
 
