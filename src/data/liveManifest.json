@@ -1,0 +1,207 @@
+{
+  "aurora-horizon": {
+    "posterPath": "/live-wallpapers/posters/aurora-horizon.jpg",
+    "variants": [
+      {
+        "id": "aurora-horizon-desktop-16-9-1280x720",
+        "formatKey": "desktop-16-9",
+        "label": "Desktop HD",
+        "aspectRatio": "16:9",
+        "filenameRatio": "16x9",
+        "filePath": "/live-wallpapers/videos/aurora-horizon-desktop-16-9-1280x720.mp4",
+        "posterPath": "/live-wallpapers/posters/aurora-horizon.jpg",
+        "width": 1280,
+        "height": 720,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 472527,
+        "fileSizeLabel": "461 KB",
+        "platformHint": "Plays natively in browsers. As a desktop live wallpaper, requires Lively Wallpaper / Wallpaper Engine (Windows) or a companion app (macOS)."
+      },
+      {
+        "id": "aurora-horizon-phone-9-16-720x1280",
+        "formatKey": "phone-9-16",
+        "label": "Phone HD",
+        "aspectRatio": "9:16",
+        "filenameRatio": "9x16",
+        "filePath": "/live-wallpapers/videos/aurora-horizon-phone-9-16-720x1280.mp4",
+        "posterPath": "/live-wallpapers/posters/aurora-horizon-portrait.jpg",
+        "width": 720,
+        "height": 1280,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 364962,
+        "fileSizeLabel": "356 KB",
+        "platformHint": "Sets natively on select Android launchers or via live-wallpaper apps. On iOS, convert the MP4 to a Live Photo first."
+      }
+    ]
+  },
+  "carbon-flow": {
+    "posterPath": "/live-wallpapers/posters/carbon-flow.jpg",
+    "variants": [
+      {
+        "id": "carbon-flow-desktop-16-9-1280x720",
+        "formatKey": "desktop-16-9",
+        "label": "Desktop HD",
+        "aspectRatio": "16:9",
+        "filenameRatio": "16x9",
+        "filePath": "/live-wallpapers/videos/carbon-flow-desktop-16-9-1280x720.mp4",
+        "posterPath": "/live-wallpapers/posters/carbon-flow.jpg",
+        "width": 1280,
+        "height": 720,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 867401,
+        "fileSizeLabel": "847 KB",
+        "platformHint": "Plays natively in browsers. As a desktop live wallpaper, requires Lively Wallpaper / Wallpaper Engine (Windows) or a companion app (macOS)."
+      },
+      {
+        "id": "carbon-flow-phone-9-16-720x1280",
+        "formatKey": "phone-9-16",
+        "label": "Phone HD",
+        "aspectRatio": "9:16",
+        "filenameRatio": "9x16",
+        "filePath": "/live-wallpapers/videos/carbon-flow-phone-9-16-720x1280.mp4",
+        "posterPath": "/live-wallpapers/posters/carbon-flow-portrait.jpg",
+        "width": 720,
+        "height": 1280,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 632327,
+        "fileSizeLabel": "618 KB",
+        "platformHint": "Sets natively on select Android launchers or via live-wallpaper apps. On iOS, convert the MP4 to a Live Photo first."
+      }
+    ]
+  },
+  "lunar-drift": {
+    "posterPath": "/live-wallpapers/posters/lunar-drift.jpg",
+    "variants": [
+      {
+        "id": "lunar-drift-desktop-16-9-1280x720",
+        "formatKey": "desktop-16-9",
+        "label": "Desktop HD",
+        "aspectRatio": "16:9",
+        "filenameRatio": "16x9",
+        "filePath": "/live-wallpapers/videos/lunar-drift-desktop-16-9-1280x720.mp4",
+        "posterPath": "/live-wallpapers/posters/lunar-drift.jpg",
+        "width": 1280,
+        "height": 720,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 552413,
+        "fileSizeLabel": "539 KB",
+        "platformHint": "Plays natively in browsers. As a desktop live wallpaper, requires Lively Wallpaper / Wallpaper Engine (Windows) or a companion app (macOS)."
+      },
+      {
+        "id": "lunar-drift-phone-9-16-720x1280",
+        "formatKey": "phone-9-16",
+        "label": "Phone HD",
+        "aspectRatio": "9:16",
+        "filenameRatio": "9x16",
+        "filePath": "/live-wallpapers/videos/lunar-drift-phone-9-16-720x1280.mp4",
+        "posterPath": "/live-wallpapers/posters/lunar-drift-portrait.jpg",
+        "width": 720,
+        "height": 1280,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 708186,
+        "fileSizeLabel": "692 KB",
+        "platformHint": "Sets natively on select Android launchers or via live-wallpaper apps. On iOS, convert the MP4 to a Live Photo first."
+      }
+    ]
+  },
+  "midnight-rain": {
+    "posterPath": "/live-wallpapers/posters/midnight-rain.jpg",
+    "variants": [
+      {
+        "id": "midnight-rain-desktop-16-9-1280x720",
+        "formatKey": "desktop-16-9",
+        "label": "Desktop HD",
+        "aspectRatio": "16:9",
+        "filenameRatio": "16x9",
+        "filePath": "/live-wallpapers/videos/midnight-rain-desktop-16-9-1280x720.mp4",
+        "posterPath": "/live-wallpapers/posters/midnight-rain.jpg",
+        "width": 1280,
+        "height": 720,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 948803,
+        "fileSizeLabel": "927 KB",
+        "platformHint": "Plays natively in browsers. As a desktop live wallpaper, requires Lively Wallpaper / Wallpaper Engine (Windows) or a companion app (macOS)."
+      },
+      {
+        "id": "midnight-rain-phone-9-16-720x1280",
+        "formatKey": "phone-9-16",
+        "label": "Phone HD",
+        "aspectRatio": "9:16",
+        "filenameRatio": "9x16",
+        "filePath": "/live-wallpapers/videos/midnight-rain-phone-9-16-720x1280.mp4",
+        "posterPath": "/live-wallpapers/posters/midnight-rain-portrait.jpg",
+        "width": 720,
+        "height": 1280,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 1112295,
+        "fileSizeLabel": "1.06 MB",
+        "platformHint": "Sets natively on select Android launchers or via live-wallpaper apps. On iOS, convert the MP4 to a Live Photo first."
+      }
+    ]
+  },
+  "obsidian-rotation": {
+    "posterPath": "/live-wallpapers/posters/obsidian-rotation.jpg",
+    "variants": [
+      {
+        "id": "obsidian-rotation-desktop-16-9-1280x720",
+        "formatKey": "desktop-16-9",
+        "label": "Desktop HD",
+        "aspectRatio": "16:9",
+        "filenameRatio": "16x9",
+        "filePath": "/live-wallpapers/videos/obsidian-rotation-desktop-16-9-1280x720.mp4",
+        "posterPath": "/live-wallpapers/posters/obsidian-rotation.jpg",
+        "width": 1280,
+        "height": 720,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 483598,
+        "fileSizeLabel": "472 KB",
+        "platformHint": "Plays natively in browsers. As a desktop live wallpaper, requires Lively Wallpaper / Wallpaper Engine (Windows) or a companion app (macOS)."
+      },
+      {
+        "id": "obsidian-rotation-phone-9-16-720x1280",
+        "formatKey": "phone-9-16",
+        "label": "Phone HD",
+        "aspectRatio": "9:16",
+        "filenameRatio": "9x16",
+        "filePath": "/live-wallpapers/videos/obsidian-rotation-phone-9-16-720x1280.mp4",
+        "posterPath": "/live-wallpapers/posters/obsidian-rotation-portrait.jpg",
+        "width": 720,
+        "height": 1280,
+        "fileFormat": "MP4",
+        "codec": "H.264",
+        "durationSec": 6,
+        "fps": 24,
+        "fileSizeBytes": 574607,
+        "fileSizeLabel": "561 KB",
+        "platformHint": "Sets natively on select Android launchers or via live-wallpaper apps. On iOS, convert the MP4 to a Live Photo first."
+      }
+    ]
+  }
+}

@@ -322,7 +322,9 @@ export function App() {
         )}
 
         {route === 'live' && (
-          <LiveWallpapersPage onBrowseStatic={() => navigate('wallpapers')} />
+          <LiveWallpapersPage
+            onNotify={(text, tone) => showToast(text, tone ?? 'default')}
+          />
         )}
 
         {route === 'create' && <CreatePage />}

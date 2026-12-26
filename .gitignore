@@ -8,6 +8,7 @@ dist-ssr/
 # Temporary render & tooling folders
 .tmp-*
 *.tmp
+*.sb-*
 coverage/
 
 # Environment variables
