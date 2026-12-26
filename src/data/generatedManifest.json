@@ -224,6 +224,137 @@
       ]
     }
   },
+  "anime-crimson-ruins": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/anime-crimson-ruins.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/anime-crimson-ruins/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 281843,
+          "fileSizeLabel": "275 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/anime-crimson-ruins/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 330338,
+          "fileSizeLabel": "323 KB"
+        }
+      ]
+    }
+  },
+  "anime-flame-swordsman": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/anime-flame-swordsman.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/anime-flame-swordsman/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 358156,
+          "fileSizeLabel": "350 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/anime-flame-swordsman/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 388169,
+          "fileSizeLabel": "379 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/anime-flame-swordsman/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 330328,
+          "fileSizeLabel": "323 KB"
+        }
+      ]
+    }
+  },
+  "anime-moonlit-samurai": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/anime-moonlit-samurai.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/anime-moonlit-samurai/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 255125,
+          "fileSizeLabel": "249 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/anime-moonlit-samurai/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 276972,
+          "fileSizeLabel": "270 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/anime-moonlit-samurai/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 237460,
+          "fileSizeLabel": "232 KB"
+        }
+      ]
+    }
+  },
   "anime-moonlit-wires": {
     "sourceWidth": 960,
     "sourceHeight": 1280,
@@ -340,6 +471,41 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 292063,
           "fileSizeLabel": "285 KB"
+        }
+      ]
+    }
+  },
+  "anime-purple-sorcerer": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/anime-purple-sorcerer.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/anime-purple-sorcerer/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 318433,
+          "fileSizeLabel": "311 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/anime-purple-sorcerer/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 364583,
+          "fileSizeLabel": "356 KB"
         }
       ]
     }
@@ -556,6 +722,194 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 331754,
           "fileSizeLabel": "324 KB"
+        }
+      ]
+    }
+  },
+  "cinematic-dimensional-rift": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/cinematic-dimensional-rift.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/cinematic-dimensional-rift/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 357325,
+          "fileSizeLabel": "349 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/cinematic-dimensional-rift/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 412682,
+          "fileSizeLabel": "403 KB"
+        }
+      ]
+    }
+  },
+  "cinematic-scarlet-cosmos": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/cinematic-scarlet-cosmos.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/cinematic-scarlet-cosmos/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 264857,
+          "fileSizeLabel": "259 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/cinematic-scarlet-cosmos/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 319278,
+          "fileSizeLabel": "312 KB"
+        }
+      ]
+    }
+  },
+  "cinematic-silver-voyager": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/cinematic-silver-voyager.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/cinematic-silver-voyager/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 216402,
+          "fileSizeLabel": "211 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/cinematic-silver-voyager/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 251179,
+          "fileSizeLabel": "245 KB"
+        }
+      ]
+    }
+  },
+  "cinematic-storm-monolith": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/cinematic-storm-monolith.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/cinematic-storm-monolith/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 349627,
+          "fileSizeLabel": "341 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/cinematic-storm-monolith/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 367881,
+          "fileSizeLabel": "359 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/cinematic-storm-monolith/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 299843,
+          "fileSizeLabel": "293 KB"
+        }
+      ]
+    }
+  },
+  "crossover-violet-armor": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/crossover-violet-armor.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/crossover-violet-armor/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 264360,
+          "fileSizeLabel": "258 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/crossover-violet-armor/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 286725,
+          "fileSizeLabel": "280 KB"
         }
       ]
     }
@@ -1802,6 +2156,102 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 194805,
           "fileSizeLabel": "190 KB"
+        }
+      ]
+    }
+  },
+  "original-neon-guardian": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/original-neon-guardian.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/original-neon-guardian/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 373696,
+          "fileSizeLabel": "365 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/original-neon-guardian/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 411369,
+          "fileSizeLabel": "402 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/original-neon-guardian/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 344128,
+          "fileSizeLabel": "336 KB"
+        }
+      ]
+    }
+  },
+  "original-panther-sentinel": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/original-panther-sentinel.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/original-panther-sentinel/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 279359,
+          "fileSizeLabel": "273 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/original-panther-sentinel/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 309940,
+          "fileSizeLabel": "303 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/original-panther-sentinel/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 271406,
+          "fileSizeLabel": "265 KB"
         }
       ]
     }

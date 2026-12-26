@@ -12,6 +12,10 @@ export type WallpaperCategory =
   | 'Gradient'
   | 'Texture'
   | 'Anime'
+  | 'Marvel'
+  | 'Crossover'
+  | 'Cinematic'
+  | 'Original Characters'
   | 'Live Wallpapers';
 
 export type FilterCategory = 'All' | WallpaperCategory;
