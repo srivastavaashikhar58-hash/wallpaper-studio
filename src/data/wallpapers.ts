@@ -5,6 +5,7 @@ import {
   type Wallpaper,
   type WallpaperVariant,
 } from '../types/wallpaper';
+import { withBase } from '../utils/assetUrl';
 import manifestData from './generatedManifest.json';
 
 interface ManifestEntry {
@@ -96,20 +97,29 @@ function hydrateArtwork(meta: ArtworkMetadata): Wallpaper {
     }
   }
 
+  const variantsByFormat: Partial<Record<DeviceFormatKey, WallpaperVariant[]>> = {};
+  for (const key of availableFormats) {
+    variantsByFormat[key] = (entry.formats[key] ?? []).map((variant) => ({
+      ...variant,
+      filePath: withBase(variant.filePath),
+    }));
+  }
+
+  const thumbnailPath = withBase(entry.thumbnailPath);
   const firstFormat = availableFormats[0];
   const fallbackPath =
-    (firstFormat && entry.formats[firstFormat]?.[0]?.filePath) ||
-    entry.thumbnailPath;
+    (firstFormat && variantsByFormat[firstFormat]?.[0]?.filePath) ||
+    thumbnailPath;
 
   return {
     ...meta,
-    thumbnailPath: entry.thumbnailPath,
+    thumbnailPath,
     thumbnailWidth: entry.thumbnailWidth,
     thumbnailHeight: entry.thumbnailHeight,
     sourceWidth: entry.sourceWidth,
     sourceHeight: entry.sourceHeight,
     previewFallbackPath: fallbackPath,
-    variantsByFormat: entry.formats,
+    variantsByFormat,
     availableFormats,
     missingFormatReason,
   };

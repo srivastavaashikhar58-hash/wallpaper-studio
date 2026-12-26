@@ -2,7 +2,7 @@
 
 A minimal, dark-mode wallpaper discovery web app combining a Pinterest-style balanced masonry feed with editorial typography, genuine device-specific aspect ratios, verified local downloads, and persistent browser favorites.
 
-> **Live Demo:** _Add your deployed Vercel URL here once published._
+> **Live Demo:** https://srivastavaashikhar58-hash.github.io/wallpaper-studio/
 
 ![Wallpaper Studio preview](public/og-preview.jpg)
 
@@ -155,30 +155,16 @@ The catalog contains **18 curated artworks** split into two asset pipelines:
 
 ---
 
-## Deploying to GitHub & Vercel
+## Hosting & Automatic Deployment (GitHub Pages)
 
-### 1. Create a GitHub Repository & Push
-```bash
-# Inside wallpaper-studio/
-git init
-git branch -M main
-git add .
-git commit -m "Initial release: Wallpaper Studio"
+This repository deploys automatically to **GitHub Pages** on every push to `main` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
-# Replace <YOUR-USERNAME> with your GitHub handle after creating the repo
-git remote add origin https://github.com/<YOUR-USERNAME>/wallpaper-studio.git
-git push -u origin main
-```
+- **Live site:** https://srivastavaashikhar58-hash.github.io/wallpaper-studio/
+- **Repository:** https://github.com/srivastavaashikhar58-hash/wallpaper-studio
+- **Build pipeline:** `npm ci` → `npm run typecheck` → `npm run build -- --base=/wallpaper-studio/` → deploy `dist/`
+- Asset URLs are resolved through `src/utils/assetUrl.ts` (`import.meta.env.BASE_URL`), so the app works identically on GitHub Pages (`/wallpaper-studio/`) and on root domains (`/`).
 
-### 2. Import & Deploy on Vercel
-1. Go to [vercel.com/new](https://vercel.com/new) and import your `wallpaper-studio` GitHub repository.
-2. Vercel detects `vercel.json` automatically:
-   - **Framework Preset:** `Vite`
-   - **Install Command:** `npm ci`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-3. Click **Deploy**.
-4. Once deployed, update the **Live Demo** line at the top of this README with your real Vercel URL (and optionally set absolute `og:image` / `twitter:image` URLs in `index.html`).
+A `vercel.json` is also included in case you ever decide to mirror the app to Vercel.
 
 ---
 
