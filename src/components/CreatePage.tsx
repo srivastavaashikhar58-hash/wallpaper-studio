@@ -30,7 +30,7 @@ export function CreatePage() {
             Generate custom wallpapers on demand tailored to your exact display.
           </p>
         </div>
-        <span className="section-meta">Phase 5 · Service Not Connected</span>
+        <span className="section-meta">Currently Unavailable</span>
       </div>
 
       <div className="v2-split">
@@ -133,11 +133,10 @@ export function CreatePage() {
                 aria-hidden="true"
               />
               <span>
-                <strong>Custom AI generation is paused under the $0 budget policy.</strong>{' '}
-                No paid generation APIs are connected, no requests are sent, and
-                no sample image is presented as a new result. This tool will
-                only activate if a verified free provider with a hard usage cap
-                is explicitly approved and configured.
+                <strong>Custom generation is currently paused.</strong> No
+                external generation provider is active, no requests are sent,
+                and no sample images are shown as newly generated results.
+                Generation will reopen once a verified provider is configured.
               </span>
             </div>
 
@@ -165,9 +164,9 @@ export function CreatePage() {
               Awaiting backend connection
             </h2>
             <p className="empty-description" style={{ marginBottom: 0 }}>
-              Once connected in Phase 5, live generation progress, final
-              artwork preview, download options, and signed-in generation
-              history will appear here.
+              When generation is active, live progress, full-resolution
+              previews, downloads, and saved generation history will appear
+              here.
             </p>
           </div>
 
@@ -177,8 +176,8 @@ export function CreatePage() {
               <span>Sign-in Required</span>
             </div>
             <p className="section-subtitle" style={{ fontSize: '0.857rem' }}>
-              Per-user generation history and usage limits require Phase 4
-              managed authentication and persistent storage.
+              Sign in under Account to save your favorites across devices and
+              access future generation history.
             </p>
           </div>
         </aside>

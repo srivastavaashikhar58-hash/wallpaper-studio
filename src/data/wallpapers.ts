@@ -139,6 +139,8 @@ function hydrateArtwork(meta: ArtworkMetadata): Wallpaper {
   return {
     ...meta,
     mediaType: meta.mediaType ?? 'static',
+    rightsCategory: meta.rightsCategory ?? 'original',
+    publicationStatus: meta.publicationStatus ?? 'published',
     usageRights:
       meta.usageRights ??
       (meta.sourceType === 'procedural' ? PROCEDURAL_RIGHTS : AI_RIGHTS),
@@ -817,9 +819,44 @@ const ARTWORK_METADATA: ArtworkMetadata[] = [
     sourceType: 'ai-generated',
     generationMeta: { note: 'Original cosmic sci-fi concept (16:9 native master)' },
   },
+  {
+    id: 'original-astral-ronin',
+    title: 'Astral Horizon',
+    creator: 'Wallpaper Studio AI',
+    category: 'Original Characters',
+    tags: ['original', 'cinematic', 'ronin', 'planet', 'rings', 'snow', 'sci-fi', 'landscape'],
+    description:
+      'A white-cloaked wanderer holding a pale ice-blue blade pauses above a frost-swept canyon beneath a towering ringed gas giant.',
+    alt: 'Original cloaked wanderer with a glowing blue blade overlooking snowy ridges and a giant ringed planet',
+    aspectRatio: '16:9',
+    aspectValue: 1344 / 756,
+    dominantColor: '#121824',
+    palette: ['#0a0f18', '#2a384c', '#6e84a3', '#d6e3f0'],
+    orientation: 'landscape',
+    featured: true,
+    dateAdded: '2026-12-27',
+    sourceType: 'ai-generated',
+    sourceAttribution: 'Original AI-generated concept created for Wallpaper Studio',
+    rightsCategory: 'original',
+    publicationStatus: 'published',
+    generationMeta: { note: 'Original cinematic world concept (16:9 native master)' },
+  },
 ];
 
-export const WALLPAPERS: Wallpaper[] = ARTWORK_METADATA.map(hydrateArtwork);
+const ALL_WALLPAPERS: Wallpaper[] = ARTWORK_METADATA.map(hydrateArtwork);
+
+/**
+ * Public builds exclude `review-pending` third-party fan art unless explicitly
+ * opted in via `VITE_INCLUDE_REVIEW_ARTWORK=true` for local review sessions.
+ */
+const INCLUDE_REVIEW_ARTWORK =
+  import.meta.env.VITE_INCLUDE_REVIEW_ARTWORK === 'true';
+
+export const WALLPAPERS: Wallpaper[] = INCLUDE_REVIEW_ARTWORK
+  ? ALL_WALLPAPERS
+  : ALL_WALLPAPERS.filter(
+      (item) => item.publicationStatus !== 'review-pending'
+    );
 
 export const CATEGORIES: FilterCategory[] = [
   'All',

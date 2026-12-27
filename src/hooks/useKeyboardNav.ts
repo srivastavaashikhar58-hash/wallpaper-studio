@@ -24,17 +24,20 @@ export function useSearchShortcut({
 
       if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
         event.preventDefault();
-        onFocusSearch();
+        event.stopPropagation();
+        window.requestAnimationFrame(() => onFocusSearch());
       } else if (
         event.key.toLowerCase() === 'k' &&
         (event.metaKey || event.ctrlKey)
       ) {
         event.preventDefault();
-        onFocusSearch();
+        event.stopPropagation();
+        window.requestAnimationFrame(() => onFocusSearch());
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener('keydown', handleKeyDown, { capture: true });
   }, [onFocusSearch, disabled]);
 }

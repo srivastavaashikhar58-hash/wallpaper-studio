@@ -20,11 +20,18 @@ export type WallpaperCategory =
 
 export type FilterCategory = 'All' | WallpaperCategory;
 
+export type CollectionKey =
+  | 'All'
+  | 'Anime'
+  | 'Marvel'
+  | 'Crossovers'
+  | 'Original Cinematic'
+  | 'AI Generated'
+  | WallpaperCategory;
+
 export type AppRoute =
   | 'discover'
-  | 'wallpapers'
   | 'live'
-  | 'ai'
   | 'create'
   | 'favorites'
   | 'account';
@@ -32,6 +39,19 @@ export type AppRoute =
 export type MediaType = 'static' | 'live';
 
 export type ArtworkSourceType = 'procedural' | 'ai-generated' | 'photography';
+
+export type RightsCategory = 'original' | 'third-party-fan-art';
+
+export type PublicationStatus = 'published' | 'review-pending';
+
+export type ArtworkTypeFilter =
+  | 'all'
+  | 'original'
+  | 'procedural'
+  | 'ai-generated'
+  | 'review-pending';
+
+export type RightsFilter = 'all' | 'original' | 'review-pending';
 
 export type SortOption = 'featured' | 'newest';
 
@@ -168,6 +188,14 @@ export interface Wallpaper {
   sourceType: ArtworkSourceType;
   /** Plain-language usage rights notice. */
   usageRights: string;
+  /** Featured character name when depicting a specific character. */
+  characterName?: string;
+  /** Source / franchise attribution for transparency and rights review. */
+  sourceAttribution?: string;
+  /** Distinguishes original assets from third-party character fan art. */
+  rightsCategory?: RightsCategory;
+  /** Publication review state for artworks pending IP approval. */
+  publicationStatus?: PublicationStatus;
   /** Optional generation metadata for AI-created artworks when known. */
   generationMeta?: {
     model?: string;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Wallpaper } from '../types/wallpaper';
+import type { Wallpaper, WallpaperVariant } from '../types/wallpaper';
 import { WallpaperCard } from './WallpaperCard';
 
 interface MasonryGridProps {
@@ -7,6 +7,12 @@ interface MasonryGridProps {
   isFavorite: (id: string) => boolean;
   onSelect: (wallpaper: Wallpaper, triggerEl: HTMLElement | null) => void;
   onToggleFavorite: (wallpaper: Wallpaper) => void;
+  onQuickDownloaded?: (
+    wallpaper: Wallpaper,
+    variant: WallpaperVariant,
+    filename: string
+  ) => void;
+  onQuickDownloadError?: (message: string) => void;
   ariaLabel?: string;
 }
 
@@ -30,6 +36,8 @@ export function MasonryGrid({
   isFavorite,
   onSelect,
   onToggleFavorite,
+  onQuickDownloaded,
+  onQuickDownloadError,
   ariaLabel = 'Wallpaper gallery',
 }: MasonryGridProps) {
   const [columns, setColumns] = useState<number>(() => {
@@ -86,6 +94,8 @@ export function MasonryGrid({
               isFavorite={isFavorite(wallpaper.id)}
               onSelect={onSelect}
               onToggleFavorite={onToggleFavorite}
+              onQuickDownloaded={onQuickDownloaded}
+              onQuickDownloadError={onQuickDownloadError}
               animationIndex={index}
               eager={index < columns * 2}
             />

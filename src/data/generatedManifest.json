@@ -2160,6 +2160,41 @@
       ]
     }
   },
+  "original-astral-ronin": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/original-astral-ronin.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/original-astral-ronin/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 262663,
+          "fileSizeLabel": "257 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/original-astral-ronin/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 308842,
+          "fileSizeLabel": "302 KB"
+        }
+      ]
+    }
+  },
   "original-neon-guardian": {
     "sourceWidth": 756,
     "sourceHeight": 1344,
