@@ -1,5 +1,5 @@
 import { AlertCircle, Cloud, Compass, Heart, Loader2, Trash2 } from 'lucide-react';
-import type { Wallpaper } from '../types/wallpaper';
+import type { Wallpaper, WallpaperVariant } from '../types/wallpaper';
 import { MasonryGrid } from './MasonryGrid';
 import { EmptyState } from './EmptyState';
 
@@ -13,6 +13,12 @@ interface FavoritesPageProps {
   isFavorite: (id: string) => boolean;
   onSelect: (wallpaper: Wallpaper, triggerEl: HTMLElement | null) => void;
   onToggleFavorite: (wallpaper: Wallpaper) => void;
+  onQuickDownloaded?: (
+    wallpaper: Wallpaper,
+    variant: WallpaperVariant,
+    filename: string
+  ) => void;
+  onQuickDownloadError?: (message: string) => void;
   onClearFavorites: () => void;
   onSyncLocal: () => void;
   onDismissSync: () => void;
@@ -29,6 +35,8 @@ export function FavoritesPage({
   isFavorite,
   onSelect,
   onToggleFavorite,
+  onQuickDownloaded,
+  onQuickDownloadError,
   onClearFavorites,
   onSyncLocal,
   onDismissSync,
@@ -122,7 +130,7 @@ export function FavoritesPage({
         <EmptyState
           icon={<Heart size={20} strokeWidth={1.7} />}
           title="No saved wallpapers"
-          description="Save any artwork from Discover, Wallpapers, or AI Wallpapers to build your collection."
+          description="Save any artwork from Discover to build your personal wallpaper collection."
           actionLabel="Browse Discover"
           actionIcon={<Compass size={15} strokeWidth={1.9} />}
           onAction={onExplore}
@@ -150,6 +158,8 @@ export function FavoritesPage({
             isFavorite={isFavorite}
             onSelect={onSelect}
             onToggleFavorite={onToggleFavorite}
+            onQuickDownloaded={onQuickDownloaded}
+            onQuickDownloadError={onQuickDownloadError}
             ariaLabel="Favorite wallpapers gallery"
           />
         </>

@@ -120,7 +120,7 @@ export function LiveWallpapersPage({ onNotify }: LiveWallpapersPageProps) {
       )}
 
       <section className="toolbar-wrap" aria-label="Search live wallpapers">
-        <div className="toolbar-top">
+        <div className="toolbar-primary">
           <div className="search-field">
             <span className="search-icon" aria-hidden="true">
               <Search size={15} strokeWidth={1.8} />
@@ -153,29 +153,32 @@ export function LiveWallpapersPage({ onNotify }: LiveWallpapersPageProps) {
               </button>
             )}
           </div>
-        </div>
 
-        <div className="category-strip" role="tablist" aria-label="Live wallpaper categories">
-          {LIVE_CATEGORIES.map((cat) => {
-            const count =
-              cat === 'All'
-                ? LIVE_WALLPAPERS.length
-                : LIVE_WALLPAPERS.filter((i) => i.category === cat).length;
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`category-btn ${active ? 'is-active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
+          <div className="collection-picker-wrap">
+            <label htmlFor="live-category-filter" className="collection-picker-label">
+              Category
+            </label>
+            <div className="select-wrap select-wrap-collection">
+              <select
+                id="live-category-filter"
+                className="filter-select filter-select-strong"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
               >
-                <span>{cat}</span>
-                <span className="category-count">{count}</span>
-              </button>
-            );
-          })}
+                {LIVE_CATEGORIES.map((cat) => {
+                  const count =
+                    cat === 'All'
+                      ? LIVE_WALLPAPERS.length
+                      : LIVE_WALLPAPERS.filter((i) => i.category === cat).length;
+                  return (
+                    <option key={cat} value={cat}>
+                      {cat} ({count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          </div>
         </div>
       </section>
 

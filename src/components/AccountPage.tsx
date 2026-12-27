@@ -335,11 +335,10 @@ export function AccountPage({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Account service unavailable — Supabase Free is not configured yet.</strong>{' '}
-                    Sign-in is never simulated locally. Public browsing and
-                    local favorites remain fully available. Follow{' '}
-                    <code>SUPABASE_SETUP.md</code> to connect your free Supabase
-                    project (`$0/mo`, no credit card).
+                    <strong>Account service unavailable.</strong> Sign-in is
+                    never simulated locally. Public browsing and local favorites
+                    remain fully available. Configure Supabase in your
+                    environment to enable accounts.
                   </span>
                 </div>
               )}
@@ -414,9 +413,9 @@ export function AccountPage({
               <div className="notice-box">
                 <ShieldCheck size={15} strokeWidth={1.8} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
                 <span>
-                  <strong>Strict limits:</strong> `50,000` MAUs, `500 MB` DB,
-                  strict Row-Level Security, and self-serve account deletion.
-                  Inactive free projects pause after 7 days (never auto-billed).
+                  <strong>Account privacy:</strong> Stores only your email
+                  address and saved wallpaper IDs with Row-Level Security and
+                  self-serve account deletion.
                 </span>
               </div>
             </div>

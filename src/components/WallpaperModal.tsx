@@ -73,6 +73,9 @@ export function WallpaperModal({
     if (wallpaper.availableFormats.includes('desktop-16-9')) {
       return 'desktop-16-9';
     }
+    if (wallpaper.availableFormats.includes('phone-9-16')) {
+      return 'phone-9-16';
+    }
     if (wallpaper.availableFormats.includes('tablet-portrait-3-4')) {
       return 'tablet-portrait-3-4';
     }
@@ -252,56 +255,58 @@ export function WallpaperModal({
         </div>
 
         <div className="modal-stage">
-          {hasPrev && (
-            <button
-              type="button"
-              className="modal-nav-btn prev"
-              onClick={onPrev}
-              aria-label="Previous wallpaper"
-            >
-              <ChevronLeft size={18} strokeWidth={1.85} aria-hidden="true" />
-            </button>
-          )}
-
-          <div className="modal-image-frame">
-            {imageLoading && !imageFailed && (
-              <div className="modal-image-loader" aria-hidden="true">
-                <Loader2 size={18} className="spin-icon" />
-              </div>
+          <div className="modal-stage-viewport">
+            {hasPrev && (
+              <button
+                type="button"
+                className="modal-nav-btn prev"
+                onClick={onPrev}
+                aria-label="Previous wallpaper"
+              >
+                <ChevronLeft size={18} strokeWidth={1.85} aria-hidden="true" />
+              </button>
             )}
 
-            {imageFailed ? (
-              <div className="modal-image-error" role="alert">
-                <ImageOff size={22} strokeWidth={1.6} aria-hidden="true" />
-                <span>Failed to load preview image</span>
-              </div>
-            ) : (
-              <img
-                key={previewSrc}
-                src={previewSrc}
-                alt={`${wallpaper.alt}${activeFormatMeta ? ` — ${activeFormatMeta.label} ${activeFormatMeta.aspectRatio} preview` : ''}`}
-                className={`modal-image ${imageLoading ? 'is-loading' : 'is-loaded'}`}
-                onLoad={() => setImageLoading(false)}
-                onError={() => {
-                  setImageLoading(false);
-                  setImageFailed(true);
-                }}
-              />
+            <div className="modal-image-frame">
+              {imageLoading && !imageFailed && (
+                <div className="modal-image-loader" aria-hidden="true">
+                  <Loader2 size={18} className="spin-icon" />
+                </div>
+              )}
+
+              {imageFailed ? (
+                <div className="modal-image-error" role="alert">
+                  <ImageOff size={22} strokeWidth={1.6} aria-hidden="true" />
+                  <span>Failed to load preview image</span>
+                </div>
+              ) : (
+                <img
+                  key={previewSrc}
+                  src={previewSrc}
+                  alt={`${wallpaper.alt}${activeFormatMeta ? ` — ${activeFormatMeta.label} ${activeFormatMeta.aspectRatio} preview` : ''}`}
+                  className={`modal-image ${imageLoading ? 'is-loading' : 'is-loaded'}`}
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => {
+                    setImageLoading(false);
+                    setImageFailed(true);
+                  }}
+                />
+              )}
+            </div>
+
+            {hasNext && (
+              <button
+                type="button"
+                className="modal-nav-btn next"
+                onClick={onNext}
+                aria-label="Next wallpaper"
+              >
+                <ChevronRight size={18} strokeWidth={1.85} aria-hidden="true" />
+              </button>
             )}
           </div>
 
-          {hasNext && (
-            <button
-              type="button"
-              className="modal-nav-btn next"
-              onClick={onNext}
-              aria-label="Next wallpaper"
-            >
-              <ChevronRight size={18} strokeWidth={1.85} aria-hidden="true" />
-            </button>
-          )}
-
-          <div className="modal-stage-badge" aria-live="polite">
+          <div className="modal-stage-bar" aria-live="polite">
             <span>{activeFormatMeta?.aspectRatio ?? wallpaper.aspectRatio}</span>
             <span aria-hidden="true">·</span>
             <span>
@@ -327,6 +332,13 @@ export function WallpaperModal({
                   ? 'AI-Generated'
                   : 'Procedural Master'}
               </span>
+              {wallpaper.rightsCategory === 'third-party-fan-art' ? (
+                <span className="meta-tag meta-tag-review">
+                  Fan Art · Review Pending
+                </span>
+              ) : (
+                <span className="meta-tag">Original</span>
+              )}
               <span className="meta-tag">{wallpaper.orientation}</span>
             </div>
 
@@ -334,6 +346,7 @@ export function WallpaperModal({
               {wallpaper.title}
             </h2>
             <p className="modal-creator">
+              {wallpaper.characterName ? `${wallpaper.characterName} · ` : ''}
               {wallpaper.creator} · Added {wallpaper.dateAdded}
             </p>
             <p id="modal-wallpaper-desc" className="modal-description">
@@ -561,7 +574,14 @@ export function WallpaperModal({
             ))}
           </div>
 
-          <div className="modal-rights-note">{wallpaper.usageRights}</div>
+          <div className="modal-rights-note">
+            {wallpaper.sourceAttribution && (
+              <div className="modal-source-line">
+                Source: {wallpaper.sourceAttribution}
+              </div>
+            )}
+            <div>{wallpaper.usageRights}</div>
+          </div>
 
           <div className="modal-keyboard-hint" aria-hidden="true">
             <span>

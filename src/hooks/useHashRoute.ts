@@ -3,9 +3,7 @@ import type { AppRoute } from '../types/wallpaper';
 
 const VALID_ROUTES: AppRoute[] = [
   'discover',
-  'wallpapers',
   'live',
-  'ai',
   'create',
   'favorites',
   'account',
@@ -13,6 +11,9 @@ const VALID_ROUTES: AppRoute[] = [
 
 function parseHash(): AppRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+  if (hash === 'wallpapers' || hash === 'ai') {
+    return 'discover';
+  }
   if (VALID_ROUTES.includes(hash as AppRoute)) {
     return hash as AppRoute;
   }
@@ -26,6 +27,10 @@ export function useHashRoute() {
   });
 
   useEffect(() => {
+    const initialRaw = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+    if (initialRaw === 'wallpapers' || initialRaw === 'ai') {
+      window.location.hash = '#/discover';
+    }
     const onHashChange = () => setRoute(parseHash());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);

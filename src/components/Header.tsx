@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
   Compass,
-  Grid,
   Heart,
   Menu,
   Play,
   PlusSquare,
   Search,
-  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -23,28 +21,52 @@ interface HeaderProps {
 interface NavItem {
   route: AppRoute;
   label: string;
-  shortLabel?: string;
+  subtleTag?: string;
 }
 
 const PRIMARY_NAV: NavItem[] = [
   { route: 'discover', label: 'Discover' },
-  { route: 'wallpapers', label: 'Wallpapers' },
-  { route: 'live', label: 'Live Wallpapers', shortLabel: 'Live' },
-  { route: 'ai', label: 'AI Wallpapers', shortLabel: 'AI' },
-  { route: 'create', label: 'Create' },
+  { route: 'live', label: 'Live' },
+  { route: 'create', label: 'Create', subtleTag: 'Paused' },
   { route: 'favorites', label: 'Favorites' },
 ];
+
+function BrandMark() {
+  return (
+    <svg
+      className="brand-mark-svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <path
+        d="M2.5 16.5L8.25 10.75L12.75 15.25L16.5 11.5L21.5 16.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="miter"
+      />
+      <circle cx="16.25" cy="7.5" r="1.75" fill="currentColor" />
+    </svg>
+  );
+}
 
 function NavIcon({ route }: { route: AppRoute }) {
   switch (route) {
     case 'discover':
       return <Compass size={16} strokeWidth={1.7} aria-hidden="true" />;
-    case 'wallpapers':
-      return <Grid size={16} strokeWidth={1.7} aria-hidden="true" />;
     case 'live':
       return <Play size={16} strokeWidth={1.7} aria-hidden="true" />;
-    case 'ai':
-      return <Sparkles size={16} strokeWidth={1.7} aria-hidden="true" />;
     case 'create':
       return <PlusSquare size={16} strokeWidth={1.7} aria-hidden="true" />;
     case 'favorites':
@@ -88,29 +110,43 @@ export function Header({
             onClick={() => handleNav('discover')}
             aria-label="Wallpaper Studio — Go to Discover"
           >
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-            </span>
+            <BrandMark />
             <span className="brand-name">Wallpaper Studio</span>
           </button>
 
           <nav className="header-desktop-nav" aria-label="Primary navigation">
             {PRIMARY_NAV.map((item) => {
               const isActive = route === item.route;
+              const isCreate = item.route === 'create';
               return (
                 <button
                   key={item.route}
                   type="button"
-                  className={`nav-link ${isActive ? 'is-active' : ''}`}
+                  className={`nav-link ${isCreate ? 'nav-link-create' : ''} ${isActive ? 'is-active' : ''}`}
                   onClick={() => handleNav(item.route)}
                   aria-current={isActive ? 'page' : undefined}
+                  title={
+                    isCreate
+                      ? 'Create — custom generation currently paused'
+                      : undefined
+                  }
                 >
-                  <span>{item.shortLabel ?? item.label}</span>
+                  {isCreate && (
+                    <PlusSquare
+                      size={14}
+                      strokeWidth={1.85}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                  {item.subtleTag && (
+                    <span className="nav-status-dot" aria-label={item.subtleTag} />
+                  )}
                   {item.route === 'favorites' && favoriteCount > 0 && (
-                    <span className="nav-count" aria-label={`${favoriteCount} saved`}>
+                    <span
+                      className="nav-count"
+                      aria-label={`${favoriteCount} saved`}
+                    >
                       {favoriteCount}
                     </span>
                   )}
@@ -153,12 +189,13 @@ export function Header({
         </div>
       </header>
 
-      {/* Tablet horizontal rail for quick access between 640px and 1023px */}
+      {/* Tablet horizontal rail (640px – 1023px) */}
       <nav className="header-tablet-rail" aria-label="Secondary navigation">
         <div className="page-container tablet-rail-inner">
           {[...PRIMARY_NAV, { route: 'account' as AppRoute, label: 'Account' }].map(
             (item) => {
               const isActive = route === item.route;
+              const isCreate = item.route === 'create';
               return (
                 <button
                   key={item.route}
@@ -167,7 +204,17 @@ export function Header({
                   onClick={() => handleNav(item.route)}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  <span>{item.shortLabel ?? item.label}</span>
+                  {isCreate && (
+                    <PlusSquare
+                      size={13}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                  {'subtleTag' in item && item.subtleTag && (
+                    <span className="nav-status-dot" aria-label={item.subtleTag} />
+                  )}
                   {item.route === 'favorites' && favoriteCount > 0 && (
                     <span className="nav-count">{favoriteCount}</span>
                   )}
@@ -194,7 +241,10 @@ export function Header({
             aria-label="Site navigation"
           >
             <div className="mobile-drawer-header">
-              <span className="brand-name">Wallpaper Studio</span>
+              <span className="brand-drawer-lockup">
+                <BrandMark />
+                <span className="brand-name">Wallpaper Studio</span>
+              </span>
               <button
                 type="button"
                 className="header-icon-btn"
@@ -223,6 +273,11 @@ export function Header({
                       <NavIcon route={item.route} />
                       <span>{item.label}</span>
                     </span>
+                    {'subtleTag' in item && item.subtleTag && (
+                      <span className="drawer-status-label">
+                        {item.subtleTag}
+                      </span>
+                    )}
                     {item.route === 'favorites' && favoriteCount > 0 && (
                       <span className="nav-count">{favoriteCount}</span>
                     )}
@@ -231,9 +286,7 @@ export function Header({
               })}
             </nav>
 
-            <div className="mobile-drawer-footer">
-              V2 Preview · Pure Black Edition
-            </div>
+            <div className="mobile-drawer-footer">Wallpaper Studio</div>
           </aside>
         </div>
       )}

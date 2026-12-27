@@ -1,18 +1,38 @@
 import {
   DEVICE_FORMAT_MAP,
+  type ArtworkTypeFilter,
+  type CollectionKey,
   type DeviceFormatKey,
-  type FilterCategory,
   type ResolutionFilter,
   type SortOption,
   type Wallpaper,
 } from '../types/wallpaper';
 
 export interface FilterOptions {
-  category: FilterCategory;
+  collection: CollectionKey;
   searchQuery: string;
   deviceFilter: 'all' | DeviceFormatKey;
   resolutionFilter: ResolutionFilter;
+  characterFilter: string;
+  artworkTypeFilter: ArtworkTypeFilter;
   sortBy: SortOption;
+}
+
+export function matchesCollection(
+  item: Wallpaper,
+  collection: CollectionKey
+): boolean {
+  if (collection === 'All') return true;
+  if (collection === 'Crossovers') return item.category === 'Crossover';
+  if (collection === 'Original Cinematic') {
+    return (
+      item.category === 'Cinematic' || item.category === 'Original Characters'
+    );
+  }
+  if (collection === 'AI Generated') {
+    return item.sourceType === 'ai-generated';
+  }
+  return item.category === collection;
 }
 
 function matchesResolution(
@@ -42,16 +62,50 @@ function matchesResolution(
   return true;
 }
 
+function matchesArtworkType(
+  item: Wallpaper,
+  filter: ArtworkTypeFilter
+): boolean {
+  switch (filter) {
+    case 'all':
+      return true;
+    case 'original':
+      return (item.rightsCategory ?? 'original') === 'original';
+    case 'procedural':
+      return item.sourceType === 'procedural';
+    case 'ai-generated':
+      return item.sourceType === 'ai-generated';
+    case 'review-pending':
+      return item.publicationStatus === 'review-pending';
+  }
+}
+
 export function filterAndSortWallpapers(
   wallpapers: Wallpaper[],
   options: FilterOptions
 ): Wallpaper[] {
-  const { category, searchQuery, deviceFilter, resolutionFilter, sortBy } =
-    options;
+  const {
+    collection,
+    searchQuery,
+    deviceFilter,
+    resolutionFilter,
+    characterFilter,
+    artworkTypeFilter,
+    sortBy,
+  } = options;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filtered = wallpapers.filter((item) => {
-    if (category !== 'All' && item.category !== category) return false;
+    if (!matchesCollection(item, collection)) return false;
+
+    if (
+      characterFilter !== 'all' &&
+      (item.characterName ?? '') !== characterFilter
+    ) {
+      return false;
+    }
+
+    if (!matchesArtworkType(item, artworkTypeFilter)) return false;
 
     if (deviceFilter !== 'all' && !item.availableFormats.includes(deviceFilter)) {
       return false;
@@ -73,7 +127,8 @@ export function filterAndSortWallpapers(
         def.deviceGroup,
         def.description,
         ...variants.map(
-          (v) => `${v.label} ${v.width}x${v.height} ${v.width} ${v.height} ${v.fileFormat}`
+          (v) =>
+            `${v.label} ${v.width}x${v.height} ${v.width} ${v.height} ${v.fileFormat}`
         ),
       ];
     });
@@ -81,6 +136,10 @@ export function filterAndSortWallpapers(
     const haystack = [
       item.title,
       item.creator,
+      item.characterName ?? '',
+      item.sourceAttribution ?? '',
+      item.rightsCategory ?? 'original',
+      item.publicationStatus ?? 'published',
       item.category,
       item.description,
       item.aspectRatio,
@@ -101,6 +160,7 @@ export function filterAndSortWallpapers(
     return [...filtered].sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
   }
 
-  // Featured keeps curated editorial interleaving order, lifting featured works slightly
-  return [...filtered].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  return [...filtered].sort(
+    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+  );
 }
