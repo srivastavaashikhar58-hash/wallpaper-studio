@@ -334,7 +334,9 @@ export function WallpaperModal({
               </span>
               {wallpaper.rightsCategory === 'third-party-fan-art' ? (
                 <span className="meta-tag meta-tag-review">
-                  Fan Art · Review Pending
+                  {wallpaper.publicationStatus === 'review-pending'
+                    ? 'Fan Art · Review Pending'
+                    : 'Fan Art'}
                 </span>
               ) : (
                 <span className="meta-tag">Original</span>

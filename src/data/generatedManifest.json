@@ -307,6 +307,89 @@
       ]
     }
   },
+  "anime-gojo-snow-torii": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/anime-gojo-snow-torii.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/anime-gojo-snow-torii/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 227453,
+          "fileSizeLabel": "222 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/anime-gojo-snow-torii/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 246673,
+          "fileSizeLabel": "241 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/anime-gojo-snow-torii/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 182214,
+          "fileSizeLabel": "178 KB"
+        }
+      ]
+    }
+  },
+  "anime-itachi-crimson-moon": {
+    "sourceWidth": 1344,
+    "sourceHeight": 756,
+    "thumbnailPath": "/wallpapers/thumbs/anime-itachi-crimson-moon.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 360,
+    "formats": {
+      "tablet-landscape-4-3": [
+        {
+          "id": "tablet-landscape-4-3-1008x756",
+          "formatKey": "tablet-landscape-4-3",
+          "label": "Tablet Crop",
+          "filePath": "/wallpapers/variants/anime-itachi-crimson-moon/tablet-landscape-4-3-1008x756.jpg",
+          "width": 1008,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 198303,
+          "fileSizeLabel": "194 KB"
+        }
+      ],
+      "desktop-16-9": [
+        {
+          "id": "desktop-16-9-1344x756",
+          "formatKey": "desktop-16-9",
+          "label": "HD Source",
+          "filePath": "/wallpapers/variants/anime-itachi-crimson-moon/desktop-16-9-1344x756.jpg",
+          "width": 1344,
+          "height": 756,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 219778,
+          "fileSizeLabel": "215 KB"
+        }
+      ]
+    }
+  },
   "anime-moonlit-samurai": {
     "sourceWidth": 756,
     "sourceHeight": 1344,
@@ -506,6 +589,54 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 364583,
           "fileSizeLabel": "356 KB"
+        }
+      ]
+    }
+  },
+  "anime-sukuna-blood-shrine": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/anime-sukuna-blood-shrine.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/anime-sukuna-blood-shrine/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 269521,
+          "fileSizeLabel": "263 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/anime-sukuna-blood-shrine/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 287150,
+          "fileSizeLabel": "280 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/anime-sukuna-blood-shrine/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 241922,
+          "fileSizeLabel": "236 KB"
         }
       ]
     }
@@ -1750,6 +1881,54 @@
           "fileFormat": "JPG",
           "fileSizeBytes": 284843,
           "fileSizeLabel": "278 KB"
+        }
+      ]
+    }
+  },
+  "marvel-moon-knight": {
+    "sourceWidth": 756,
+    "sourceHeight": 1344,
+    "thumbnailPath": "/wallpapers/thumbs/marvel-moon-knight.jpg",
+    "thumbnailWidth": 360,
+    "thumbnailHeight": 640,
+    "formats": {
+      "phone-9-195": [
+        {
+          "id": "phone-9-195-620x1344",
+          "formatKey": "phone-9-195",
+          "label": "Mobile Tall",
+          "filePath": "/wallpapers/variants/marvel-moon-knight/phone-9-195-620x1344.jpg",
+          "width": 620,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 388052,
+          "fileSizeLabel": "379 KB"
+        }
+      ],
+      "phone-9-16": [
+        {
+          "id": "phone-9-16-756x1344",
+          "formatKey": "phone-9-16",
+          "label": "Mobile Portrait",
+          "filePath": "/wallpapers/variants/marvel-moon-knight/phone-9-16-756x1344.jpg",
+          "width": 756,
+          "height": 1344,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 415564,
+          "fileSizeLabel": "406 KB"
+        }
+      ],
+      "tablet-portrait-3-4": [
+        {
+          "id": "tablet-portrait-3-4-756x1008",
+          "formatKey": "tablet-portrait-3-4",
+          "label": "Tablet Portrait",
+          "filePath": "/wallpapers/variants/marvel-moon-knight/tablet-portrait-3-4-756x1008.jpg",
+          "width": 756,
+          "height": 1008,
+          "fileFormat": "JPG",
+          "fileSizeBytes": 351127,
+          "fileSizeLabel": "343 KB"
         }
       ]
     }

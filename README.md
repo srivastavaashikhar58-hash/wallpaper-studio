@@ -15,8 +15,8 @@ A minimal pure black-and-white wallpaper gallery featuring responsive masonry di
 ## Key Features
 
 - **Minimal Pure Black-and-White Interface** — Pure `#000000` OLED canvas, crisp `Inter` + `JetBrains Mono` typography, hairline borders, high-contrast neutral grays (WCAG AA+), visible keyboard focus, and restrained motion (`prefers-reduced-motion` respected). Wallpaper artwork provides all the color.
-- **Editorial Discovery & Curated Shortcuts** — Compact heading above the fold with instant shortcuts for **Anime**, **Crossovers**, **Original Cinematic**, and **Live Wallpapers**, each displaying real live item counts.
-- **Search & Expandable Filters** — Prominent search bar (`/` or `Cmd/Ctrl+K` shortcut), clean **Collection** selector, and a single expandable **Filters** panel housing **Device**, **Resolution**, **Artwork Type**, and **Sort**. Active filters appear as removable chips with a one-click **Clear all**.
+- **Editorial Discovery & Curated Shortcuts** — Compact heading above the fold with instant shortcuts for **Anime**, **Marvel**, **Crossovers**, **Original Cinematic**, and **Live Wallpapers**, each displaying real live item counts.
+- **Search & Expandable Filters** — Prominent search bar (`/` or `Cmd/Ctrl+K` shortcut), clean **Collection** selector, and a single expandable **Filters** panel housing **Device**, **Resolution**, **Character**, **Artwork Type**, and **Sort**. Active filters appear as removable chips with a one-click **Clear all**.
 - **Responsive Balanced Masonry Feed** — Adapts from small phones (`360px`, 2 columns) through tablets (`768px`, 3 cols), laptops (`1024px`, 4 cols), desktops (`1440px`, 5 cols), and ultrawide displays (`1920px+`, 6–7 cols) with reserved aspect ratios to prevent layout shifts.
 - **Cross-Device Preview Modal** — Artwork-first preview with a non-overlapping specs bar below the image, real variant switching across **Phone Tall (`9:19.5`)**, **Phone (`9:16`)**, **Tablet Portrait (`3:4`)**, **Tablet Landscape (`4:3`)**, **Desktop (`16:9`, up to `3840×2160`)**, and **Ultrawide (`21:9`, up to `3440×1440`)**. Unavailable formats are honestly marked **`N/A`** — no stretching or fake upscaling.
 - **Verified Downloads** — Quick-download on cards (accessible on hover, focus, and touchscreens) and full downloads inside the modal validate HTTP status, MIME type, and non-empty blobs, saving files as `<title>-<ratio>-<width>x<height>.<ext>`.
@@ -42,13 +42,13 @@ A minimal pure black-and-white wallpaper gallery featuring responsive masonry di
 
 | Asset Group | Public Count | Notes |
 | --- | ---: | --- |
-| Original Static Artworks | **37** | Procedural 4K masters + original AI-generated scenes across 16 categories |
-| Verified Device Variants | **176** | Focal-point-cropped, zero upscaling; `13` artworks include native `3840×2160` 4K desktop + `3440×1440` ultrawide |
-| Gallery Thumbnails (`≤640px`) | **37** | `2.04 MB` total, lazy-loaded below the fold |
+| Static Artworks | **41** | `13` procedural 4K masters + `24` original AI-generated scenes + `4` attributed fan-art editions |
+| Verified Device Variants | **187** | Focal-point-cropped, zero upscaling; `13` artworks include native `3840×2160` 4K desktop + `3440×1440` ultrawide |
+| Gallery Thumbnails (`≤640px`) | **41** | `2.29 MB` total, lazy-loaded below the fold |
 | Live Looping MP4 Wallpapers | **5** | `10` MP4 files + `10` JPG posters (`7.13 MB` total) |
-| **Clean Public Build (`dist/`)** | **`91.82 MB`** | `275` files (excludes `review-pending` assets and private review staging) |
+| **Total Unique Wallpapers** | **`46`** | `41` static + `5` live |
 
-> **Artwork Rights & Separation:** Public releases include only original procedural renders and original AI-generated compositions cleared for Wallpaper Studio. Any third-party character fan art marked `publicationStatus: 'review-pending'` is automatically excluded from public builds (`VITE_INCLUDE_REVIEW_ARTWORK` defaults to `false`), and private user uploads remain gitignored in `_unpublished_review/`.
+> **Artwork Rights & Separation:** Original procedural renders and original AI-generated compositions are labeled **Original**. Unofficial character fan art (`Gojo Satoru`, `Ryomen Sukuna`, `Itachi Uchiha`, `Moon Knight`) is explicitly labeled **Fan Art** with source attribution and non-affiliation notices. Any future items marked `publicationStatus: 'review-pending'` remain excluded from public builds (`VITE_INCLUDE_REVIEW_ARTWORK` defaults to `false`), and private user uploads remain gitignored in `_unpublished_review/`.
 
 ---
 

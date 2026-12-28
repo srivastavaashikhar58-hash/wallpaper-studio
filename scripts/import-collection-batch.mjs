@@ -67,7 +67,7 @@ function cropToRatio(srcPath, outPath, targetRatio, focalX, focalY, quality = 90
 }
 
 const ITEMS = [
-  // Landscape 16:9 master (1344x756) -> 4:3, 16:9 (native, zero upscaling)
+  // Landscape 16:9 masters (1344x756) -> 4:3, 16:9 (native, zero upscaling)
   {
     id: 'original-astral-ronin',
     src: 'original_astral_ronin_1798349979457.jpg',
@@ -75,6 +75,46 @@ const ITEMS = [
     formats: [
       { key: 'tablet-landscape-4-3', ratio: 4 / 3 },
       { key: 'desktop-16-9', ratio: 16 / 9 },
+    ],
+  },
+  {
+    id: 'anime-itachi-crimson-moon',
+    src: 'anime_itachi_moon_v2_1798350002579.jpg',
+    focal: [0.66, 0.46],
+    formats: [
+      { key: 'tablet-landscape-4-3', ratio: 4 / 3 },
+      { key: 'desktop-16-9', ratio: 16 / 9 },
+    ],
+  },
+  // Portrait 9:16 masters (756x1344) -> 9:19.5, 9:16 (native), 3:4 (zero upscaling)
+  {
+    id: 'marvel-moon-knight',
+    src: 'marvel_moon_knight_1798349981248.jpg',
+    focal: [0.46, 0.36],
+    formats: [
+      { key: 'phone-9-195', ratio: 9 / 19.5 },
+      { key: 'phone-9-16', ratio: 9 / 16 },
+      { key: 'tablet-portrait-3-4', ratio: 3 / 4 },
+    ],
+  },
+  {
+    id: 'anime-gojo-snow-torii',
+    src: 'anime_snow_blindfold_1798349983924.jpg',
+    focal: [0.48, 0.4],
+    formats: [
+      { key: 'phone-9-195', ratio: 9 / 19.5 },
+      { key: 'phone-9-16', ratio: 9 / 16 },
+      { key: 'tablet-portrait-3-4', ratio: 3 / 4 },
+    ],
+  },
+  {
+    id: 'anime-sukuna-blood-shrine',
+    src: 'anime_sukuna_shrine_1798350093437.jpg',
+    focal: [0.48, 0.4],
+    formats: [
+      { key: 'phone-9-195', ratio: 9 / 19.5 },
+      { key: 'phone-9-16', ratio: 9 / 16 },
+      { key: 'tablet-portrait-3-4', ratio: 3 / 4 },
     ],
   },
 ];
